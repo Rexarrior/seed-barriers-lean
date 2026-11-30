@@ -1,0 +1,543 @@
+[
+  {
+    "name": "v50-supplement-gaussian-smoothing-center-concentration",
+    "sha256": "94b729209f5afc9ab2d03b4bc903c4e6e878a63852aa81462c2437b0870ed5ce",
+    "new_public_theorems": [
+      "GTAll.Quenched.deterministic_floor_after_center_cancellation"
+    ]
+  },
+  {
+    "name": "v50-supplement-physical-reference-with-private-clocks",
+    "sha256": "b6e2bcd338d5c6b0db53d7828adca31612d6987a219a2035a5792ea5af8d5d71",
+    "new_public_theorems": [
+      "GTAll.Quenched.original_clock_and_seed_reference_tests"
+    ]
+  },
+  {
+    "name": "v50-supplement-reference-conditional-second-moment",
+    "sha256": "eb0c554fe18f15433e572c2dff36f64a14715ec54de3f6ef999d7e73ce60ef3c",
+    "new_public_theorems": [
+      "GTAll.Quenched.actual_reference_characteristic_mean_square"
+    ]
+  },
+  {
+    "name": "v51-supplement-bounded-defect-logarithm",
+    "sha256": "91e1a97ecb2f4fe9df0095a8b5c5624669b9e822b5bf070af6c4591174a83ade",
+    "new_public_theorems": [
+      "GTAll.Enumeration.bounded_factorial_mass_log_price",
+      "GTAll.Enumeration.nonsimple_witness_price",
+      "GTAll.Enumeration.original_defect_union_price"
+    ]
+  },
+  {
+    "name": "v51-supplement-physical-brownian-projections-in-law",
+    "sha256": "1cab114befac3b1bde84b0a241cfe3b17085ff4e09cf0af8e90f8ad778bcc726",
+    "new_public_theorems": [
+      "GTAll.Prescribed.physical_brownian_projection_weak"
+    ]
+  },
+  {
+    "name": "v56-supplement-brownian-stopped-queue-moving-terminal-target",
+    "sha256": "e7ee70fcde6eaba7cbe7fa4cdb593694484e126b01bf561c553cdc9d101fb156",
+    "new_public_theorems": [
+      "GTAll.Prescribed.brownian_residual_terminal_equivalence",
+      "GTAll.Prescribed.paid_residual_terminal_disagreement",
+      "GTAll.Prescribed.proportional_tail_controls_physical_deficiency",
+      "GTAll.Prescribed.residual_endpoint_ignition_error_given_simple",
+      "GTAll.Prescribed.residual_terminal_event_split",
+      "GTAll.Prescribed.residual_terminal_prices"
+    ]
+  },
+  {
+    "name": "v56-supplement-original-quenched-iff-shared-graph-pair-upper",
+    "sha256": "e88211bb8f2b7ba384ec9cb8f1cbd8987feef6616f19864d327ceb1ee2ac74b3",
+    "new_public_theorems": [
+      "GTAll.ERCenter.original_quenched_iff_shared_pair_upper"
+    ]
+  },
+  {
+    "name": "v57-supplement-brownian-original-half-activation-under-either-printed-alternative",
+    "sha256": "45c75c3c5bdfa9bcb9ceaef9a09cf3f567502fa1bcba29d35617ba283cac9060",
+    "new_public_theorems": [
+      "GTAll.Prescribed.all_budgets_from_one_high_test",
+      "GTAll.Prescribed.binomial_deficiency_at_most_one",
+      "GTAll.Prescribed.brownian_half_activation_either_margin",
+      "GTAll.Prescribed.brownian_residual_graph_at_comparison_time",
+      "GTAll.Prescribed.brownian_window_at_residual_targets",
+      "GTAll.Prescribed.half_activation_brownian_from_threshold_two",
+      "GTAll.Prescribed.half_activation_gaussian_from_threshold_two",
+      "GTAll.Prescribed.half_residual_target_room",
+      "GTAll.Prescribed.half_target_margin_of_liminf",
+      "GTAll.Prescribed.original_residual_gap_all_budgets_at_bounded_slope",
+      "GTAll.Prescribed.original_residual_gap_on_bounded_heights"
+    ]
+  },
+  {
+    "name": "v57-supplement-four-physical-prices-for-original-queue-and-reference-sign",
+    "sha256": "c79ea7130247bdeb949db0c8bd2f676bdbc22c2a23ce7d3169ad7a5974361afa",
+    "new_public_theorems": [
+      "GTAll.Service.original_queue_sign_probability_error"
+    ]
+  },
+  {
+    "name": "v57-supplement-sequential-full-range-of-printed-half-and-near-full-targets",
+    "sha256": "498b265e1d8d0c10113371770c514a0b13b64ccc583c5a6305a4ca7696f45ebb",
+    "new_public_theorems": [
+      "GTAll.Prescribed.gaussian_residual_window_for_graphical_lists",
+      "GTAll.Prescribed.gaussian_window_up_to_residual_target",
+      "GTAll.Prescribed.near_full_target_room",
+      "GTAll.Prescribed.paste_graphical_residual_tests",
+      "GTAll.Prescribed.residual_graph_ignition_vs_survival",
+      "GTAll.Prescribed.residual_sequential_window_at_diverging_slope",
+      "GTAll.Prescribed.residual_sequential_window_at_finite_slope",
+      "GTAll.Prescribed.sequential_half_activation_either_margin",
+      "GTAll.Prescribed.sequential_half_from_threshold_two",
+      "GTAll.Prescribed.sequential_near_full_activation",
+      "GTAll.Prescribed.sequential_window_at_original_residual_targets",
+      "GTAll.Prescribed.valid_population_baseline_room"
+    ]
+  },
+  {
+    "name": "v57-supplement-vanishing-actual-mask-loss-at-original-prefix-cuts",
+    "sha256": "ae6d759e1d2234a0f0aa74bac2c054639af9011f0418010d65b47b3bfc6ae01f",
+    "new_public_theorems": [
+      "GTAll.Service.mask_for_rounded_observed_prefix"
+    ]
+  },
+  {
+    "name": "v58-supplement-actual-terminal-to-reference-sign-under-one-original-tape",
+    "sha256": "c9dc3455db38c8d84d262de96a46ac33b8e91784d1a2cd0b0e2aaad29cd2f21b",
+    "new_public_theorems": [
+      "GTAll.Service.original_terminal_reference_indicator_price"
+    ]
+  },
+  {
+    "name": "v58-supplement-actual-two-threshold-laws-and-first-integer-reference-variance",
+    "sha256": "0745b8c6ed0ec0730f72ba2321ce59a07bdce4f29448e3622663bca4d31b3dc3",
+    "new_public_theorems": [
+      "GTAll.ERCenter.actual_marked_variance_at_first_grid_max",
+      "GTAll.ERCenter.actual_three_four_center_contrast",
+      "GTAll.ERCenter.residual_threshold_measure_probability"
+    ]
+  },
+  {
+    "name": "v58-supplement-all-three-window-laws-at-full-original-regular-graph-activation",
+    "sha256": "d0ab31d86b8a6d21cb1cffc5da5bc5d89656d52f83704b3e86fe9a64d0c5f8d0",
+    "new_public_theorems": [
+      "GTAll.Enumeration.closed_stub_subset_mass",
+      "GTAll.Enumeration.exact_partial_matching_odds",
+      "GTAll.Enumeration.exact_partial_pairing_mass",
+      "GTAll.Enumeration.extract_closed_pairs",
+      "GTAll.Enumeration.original_internal_stub_count_price",
+      "GTAll.Enumeration.original_subset_internal_matching_price",
+      "GTAll.Enumeration.original_uniform_graph_event_price",
+      "GTAll.Enumeration.perfect_card_even",
+      "GTAll.Enumeration.perfect_even_cardinality",
+      "GTAll.Prescribed.brownian_full_activation_on_regular_lists",
+      "GTAll.Prescribed.brownian_near_full_activation",
+      "GTAll.Prescribed.gaussian_full_activation_on_regular_lists",
+      "GTAll.Prescribed.gaussian_near_full_activation",
+      "GTAll.Prescribed.large_regular_entropy_dominates",
+      "GTAll.Prescribed.list_regular_ignition_on_cartesian_graph",
+      "GTAll.Prescribed.original_regular_near_full_gap",
+      "GTAll.Prescribed.original_regular_residual_minimum_size",
+      "GTAll.Prescribed.original_uniform_regular_no_small_residual",
+      "GTAll.Prescribed.physical_threshold_maximum_tail",
+      "GTAll.Prescribed.regular_dense_entropy_price",
+      "GTAll.Prescribed.regular_full_allowance",
+      "GTAll.Prescribed.regular_full_near_full_uniform",
+      "GTAll.Prescribed.regular_internal_witness_price",
+      "GTAll.Prescribed.regular_list_rows",
+      "GTAll.Prescribed.regular_product_port_classes",
+      "GTAll.Prescribed.regular_residual_uniform_scales",
+      "GTAll.Prescribed.regular_stable_matching_density",
+      "GTAll.Prescribed.regular_threshold_cap_holds",
+      "GTAll.Prescribed.sequential_full_activation_on_regular_lists",
+      "GTAll.Prescribed.small_set_entropy_increases",
+      "GTAll.Prescribed.uniform_discrete_graph_equiv",
+      "GTAll.Prescribed.uniform_regular_residual_exponent",
+      "GTAll.Prescribed.uniform_regular_residual_fixed_size",
+      "GTAll.Prescribed.vertex_subset_entropy"
+    ]
+  },
+  {
+    "name": "v58-supplement-conditional-perfect-pairing-law-after-a-fixed-exposure",
+    "sha256": "6616a78bde454c7a4fcb74011b10412404987da81e58aaa224faacc2a9b1e5e2",
+    "new_public_theorems": [
+      "GTAll.Enumeration.conditional_original_residual_pairing",
+      "GTAll.Enumeration.conditional_residual_event_card",
+      "GTAll.Enumeration.locked_exposed_pairs_closed",
+      "GTAll.Enumeration.remaining_ends_after_exposed_pairs"
+    ]
+  },
+  {
+    "name": "v58-supplement-frozen-terminal-passage-with-original-rank-shortfall-priced",
+    "sha256": "b451ad165c94aaaa1bcaaf1c2e78e7e479fb8379fe9ab5c6778433354c6bc841",
+    "new_public_theorems": [
+      "GTAll.Service.frozen_terminal_probability_vs_queue"
+    ]
+  },
+  {
+    "name": "v58-supplement-full-post-exposure-log-error-in-the-printed-prescribed-regime",
+    "sha256": "7cf5e6aee099a8f4e624d6f5e184b601a260313a83e6e252687b4aa96b077ad9",
+    "new_public_theorems": [
+      "GTAll.Enumeration.early_exposure_residual_logarithm",
+      "GTAll.Enumeration.residual_history_log_error"
+    ]
+  },
+  {
+    "name": "v58-supplement-seed-averaged-original-queue-to-terminal-passage-price",
+    "sha256": "7caefe63509246155074482bb377c00402dc4577abdcaa06a863ea987aa13410",
+    "new_public_theorems": [
+      "GTAll.Service.seed_averaged_frozen_terminal_vs_queue"
+    ]
+  },
+  {
+    "name": "v58-supplement-two-original-trials-under-common-continuous-auxiliary-data",
+    "sha256": "dea474fcc7b7e991a582e83e8ced6cb4fcf9185697e72ba189f97e15f7968275",
+    "new_public_theorems": [
+      "GTAll.ERCenter.frozen_two_original_trials_comparison",
+      "GTAll.ERCenter.two_shared_trials_mismatch"
+    ]
+  },
+  {
+    "name": "v59-supplement-actual-er-threshold-laws-refute-both-sign-only-quadratic-predictions",
+    "sha256": "67c485f89b225fe7013091b37eef3d7f10c3521f2031cb3b4f69c42e9d5d41e5",
+    "new_public_theorems": [
+      "GTAll.CubicPassage.er_signs_alone_do_not_locate_the_peak",
+      "GTAll.CubicPassage.quadratic_sign_counterexample_data"
+    ]
+  },
+  {
+    "name": "v59-supplement-actual-optimal-mark-coupling-product-and-nearest-er-test",
+    "sha256": "e04bbce24d71fcaa645ef1ad6993505f56f03d7a941b905102a3be56136d2b37",
+    "new_public_theorems": [
+      "GTAll.ERCenter.bernoulli_poisson_mark_coupling",
+      "GTAll.ERCenter.independent_bernoulli_poisson_marks",
+      "GTAll.ERFixedMargin.er_nearest_early_test"
+    ]
+  },
+  {
+    "name": "v59-supplement-ordinary-stopped-pairing-closure-with-edge-multiplicities",
+    "sha256": "2b65cf8fce1665c3da84be0a92f48b453ccb09dedf1c6c23dc2e1ff97edb6fb1",
+    "new_public_theorems": [
+      "GTAll.ClockQueue.multigraph_extinction_actual",
+      "GTAll.ClockQueue.multiplicity_closure_least",
+      "GTAll.ClockQueue.multiplicity_closure_on_simple",
+      "GTAll.ClockQueue.reached_inside_pairing_closure",
+      "GTAll.ClockQueue.terminal_multiplicity_closure"
+    ]
+  },
+  {
+    "name": "v59-supplement-original-brownian-future-drift-hitting-price",
+    "sha256": "3df4ef492dc4cccb2e3368fac0d83c15c24924d3d77aa4f23aba92d3314c3293",
+    "new_public_theorems": [
+      "GTAll.Clocks.calendar_submartingale_ville",
+      "GTAll.Clocks.countable_submartingale_ville",
+      "GTAll.Clocks.finite_submartingale_ville",
+      "GTAll.Prescribed.brownian_drift_future_hit",
+      "GTAll.Prescribed.gaussian_exponential_natural_martingale",
+      "GTAll.Prescribed.normalized_gaussian_tilt",
+      "GTAll.Prescribed.printed_brownian_future_drift_hit",
+      "GTAll.Prescribed.unlimited_martingale_barrier"
+    ]
+  },
+  {
+    "name": "v59-supplement-original-first-hit-maximal-mesh-and-shrinking-compact-price",
+    "sha256": "134ccda02514994d6babdd90ed02ec16478d5b6117114f51c46c872ea130f00d",
+    "new_public_theorems": [
+      "GTAll.Clocks.actual_row_hit_martingale",
+      "GTAll.Clocks.bounded_date_exponential_submartingale",
+      "GTAll.Clocks.cross_row_martingale",
+      "GTAll.Clocks.first_exposure_observed",
+      "GTAll.Clocks.first_hit_cell_moments",
+      "GTAll.Clocks.first_hit_count_right",
+      "GTAll.Clocks.first_hit_event_iff",
+      "GTAll.Clocks.first_hit_history_atom",
+      "GTAll.Clocks.first_hit_history_transition",
+      "GTAll.Clocks.first_hit_mesh_price_iterated_limits",
+      "GTAll.Clocks.first_hit_observed_at",
+      "GTAll.Clocks.first_hit_physical_mesh_units",
+      "GTAll.Clocks.first_hit_total_rescaled_rate",
+      "GTAll.Clocks.first_rate_bounds",
+      "GTAll.Clocks.first_rate_measurable",
+      "GTAll.Clocks.first_row_exposure_increments",
+      "GTAll.Clocks.independent_coordinate_integral_replacement",
+      "GTAll.Clocks.lift_independent_row_martingale",
+      "GTAll.Clocks.martingale_partition_quadratic_mean",
+      "GTAll.Clocks.mesh_adjacent_departure",
+      "GTAll.Clocks.one_jump_compensated_square",
+      "GTAll.Clocks.one_jump_quadratic_partition",
+      "GTAll.Clocks.original_first_hit_cell_price",
+      "GTAll.Clocks.original_first_hit_conditional_transition",
+      "GTAll.Clocks.original_independent_martingale_crossing",
+      "GTAll.Clocks.original_joint_first_hit_bracket",
+      "GTAll.Clocks.original_nonseed_first_hit_martingales",
+      "GTAll.Clocks.original_row_first_hit_predictable_bracket",
+      "GTAll.Clocks.original_two_sided_independent_martingale_crossing",
+      "GTAll.Clocks.original_uniform_first_hit_hazard",
+      "GTAll.Clocks.past_sup_predictable",
+      "GTAll.Clocks.past_sup_recovers_continuous",
+      "GTAll.Clocks.physical_first_hit_cdf_derivative",
+      "GTAll.Clocks.physical_first_hit_hazard_bound",
+      "GTAll.Clocks.physical_first_hit_integrated_intensity",
+      "GTAll.Clocks.predictable_standard_rectangle",
+      "GTAll.Clocks.predictable_tail",
+      "GTAll.Clocks.printed_brownian_first_hit_cell",
+      "GTAll.Clocks.printed_first_hit_modulus_price",
+      "GTAll.Clocks.printed_first_hit_regular_mesh",
+      "GTAll.Clocks.shifted_martingale_increment",
+      "GTAll.Clocks.square_increment_set_expectation",
+      "GTAll.Clocks.square_of_orthogonal_sum",
+      "GTAll.Clocks.truncated_survival_measurable"
+    ]
+  },
+  {
+    "name": "v59-supplement-original-first-hit-orthogonal-bracket-jumps-and-rescaled-density",
+    "sha256": "d1e808a4a0326bd0a866b1f5b56c1ba618fd5407e7c3e21b30fd4fd504b4137a",
+    "new_public_theorems": [
+      "GTAll.Clocks.actual_first_hit_sum_jump_bound",
+      "GTAll.Clocks.first_hit_compact_bracket_density",
+      "GTAll.Clocks.first_hit_left_value",
+      "GTAll.Clocks.no_simultaneous_row_times"
+    ]
+  },
+  {
+    "name": "v59-supplement-original-inaccessible-endpoint-even-with-degree-legal-thresholds",
+    "sha256": "5aaa7ffb8d3857a8b1f28a6b7cb771b3336bb155c6979374a4bf2f6077c81236",
+    "new_public_theorems": [
+      "GTAll.ERCenter.binomial_count_upper_hoeffding",
+      "GTAll.ERCenter.inaccessible_and_relocated_endpoint_defects",
+      "GTAll.ERCenter.inaccessible_endpoint_finite_test",
+      "GTAll.ERCenter.inaccessible_original_graph_obstruction",
+      "GTAll.ERCenter.inaccessible_quarter_response",
+      "GTAll.ERCenter.three_atom_upper_support",
+      "GTAll.Quenched.inaccessible_endpoint_with_legal_degrees",
+      "GTAll.Quenched.logarithmic_graph_minimum_degree",
+      "GTAll.Quenched.unordered_minimum_degree_lower",
+      "GTAll.Quenched.unordered_vertex_degree_law"
+    ]
+  },
+  {
+    "name": "v59-supplement-original-marked-filtration-compensator-and-square-to-actual-extinction",
+    "sha256": "b2126752aecb467ee4c6557a7a7318f6b2c65be9fb778c770bb1680a4e8b832e",
+    "new_public_theorems": [
+      "GTAll.ClockQueue.actual_integrated_intensity_observable",
+      "GTAll.ClockQueue.announced_set_measurable",
+      "GTAll.ClockQueue.halt_depends_on_seen_set",
+      "GTAll.ClockQueue.integrated_service_bands",
+      "GTAll.ClockQueue.journey_exposure_from_past",
+      "GTAll.ClockQueue.journey_halt_decided_by_past",
+      "GTAll.ClockQueue.last_reported_date_adapted",
+      "GTAll.ClockQueue.measurable_observed_mark_counts",
+      "GTAll.ClockQueue.natural_observation_events",
+      "GTAll.ClockQueue.observable_weighted_jump",
+      "GTAll.ClockQueue.observed_histories_on_survival",
+      "GTAll.ClockQueue.observed_mark_coordinate",
+      "GTAll.ClockQueue.observed_mark_counts_adapted",
+      "GTAll.ClockQueue.original_exposure_computable_from_history",
+      "GTAll.ClockQueue.original_stopped_calendar_observable",
+      "GTAll.ClockQueue.original_stopped_rate_bands",
+      "GTAll.ClockQueue.original_stopped_weighted_exposure",
+      "GTAll.ClockQueue.physical_halt_decided_by_marked_prefix",
+      "GTAll.ClockQueue.physical_pairing_count_adapted",
+      "GTAll.ClockQueue.physical_stage_rate_indicator",
+      "GTAll.ClockQueue.physical_stop_observable_version",
+      "GTAll.ClockQueue.read_gap_prefix_before_fresh_ring",
+      "GTAll.ClockQueue.reported_mark_dates_adapted",
+      "GTAll.ClockQueue.simultaneous_extinction_events",
+      "GTAll.ClockQueue.simultaneous_stopped_calendar",
+      "GTAll.ClockQueue.simultaneous_weighted_exposure",
+      "GTAll.ClockQueue.simultaneous_weighted_jump",
+      "GTAll.ClockQueue.stage_exposure_telescopes",
+      "GTAll.ClockQueue.sum_count_times",
+      "GTAll.ClockQueue.visible_pairs_filter",
+      "GTAll.Clocks.actual_absolute_marked_calendar",
+      "GTAll.Clocks.actual_list_mark_sum",
+      "GTAll.Clocks.calendar_bracket_paths",
+      "GTAll.Clocks.calendar_cost_append",
+      "GTAll.Clocks.calendar_list_mark_sum",
+      "GTAll.Clocks.calendar_martingale_from_censored_sections",
+      "GTAll.Clocks.calendar_weighted_total",
+      "GTAll.Clocks.capped_exposure_bounds",
+      "GTAll.Clocks.censoredValue_adapted",
+      "GTAll.Clocks.censored_balance_martingale",
+      "GTAll.Clocks.censored_gap_drift_balance",
+      "GTAll.Clocks.censored_gap_first_and_bracket",
+      "GTAll.Clocks.complete_rank_pairs_length",
+      "GTAll.Clocks.cost_on_rank_calendar",
+      "GTAll.Clocks.counting_at_all_physical_ranks",
+      "GTAll.Clocks.counting_at_each_physical_rank",
+      "GTAll.Clocks.counting_at_random_physical_rank",
+      "GTAll.Clocks.dated_records_index",
+      "GTAll.Clocks.dated_records_length",
+      "GTAll.Clocks.dated_records_take",
+      "GTAll.Clocks.distinct_physical_rank_product_martingale",
+      "GTAll.Clocks.finish_from_prefix_sum",
+      "GTAll.Clocks.finite_rank_mixture_martingale",
+      "GTAll.Clocks.finite_section_real_observations",
+      "GTAll.Clocks.independent_coordinate_past_test",
+      "GTAll.Clocks.isolated_gap_law",
+      "GTAll.Clocks.isolated_square_matches",
+      "GTAll.Clocks.isolated_weight_matches",
+      "GTAll.Clocks.marked_dates_from_actual_gap_ranks",
+      "GTAll.Clocks.martingale_descent_through_original_observations",
+      "GTAll.Clocks.measurable_rank_calendar",
+      "GTAll.Clocks.measurable_rank_entry",
+      "GTAll.Clocks.net_at_rank_adapted",
+      "GTAll.Clocks.net_at_rank_integrable",
+      "GTAll.Clocks.observed_natural_past_representation",
+      "GTAll.Clocks.original_absolute_gap_observation",
+      "GTAll.Clocks.original_marked_dates",
+      "GTAll.Clocks.original_marked_past_on_joint_calendar",
+      "GTAll.Clocks.original_pair_stage_rate",
+      "GTAll.Clocks.original_physical_natural_quadratic",
+      "GTAll.Clocks.original_stopped_independent_coordinates",
+      "GTAll.Clocks.original_stopped_marked_histories",
+      "GTAll.Clocks.original_stopped_rank_and_waits",
+      "GTAll.Clocks.physical_gap_section_expectation",
+      "GTAll.Clocks.physical_gap_vector_law",
+      "GTAll.Clocks.physical_gap_vector_recovers",
+      "GTAll.Clocks.physical_rank_observables",
+      "GTAll.Clocks.physical_rank_quadratic_compensation",
+      "GTAll.Clocks.physical_residual_clock_martingales",
+      "GTAll.Clocks.predecessor_weight_stable",
+      "GTAll.Clocks.random_physical_rank_quadratic_compensation",
+      "GTAll.Clocks.rank_bracket_clamp",
+      "GTAll.Clocks.rank_calendar_past_surviving",
+      "GTAll.Clocks.rank_dates_entry",
+      "GTAll.Clocks.rank_entry_frozen",
+      "GTAll.Clocks.rank_entry_nonneg",
+      "GTAll.Clocks.rank_entry_predecessor",
+      "GTAll.Clocks.rank_entry_zero",
+      "GTAll.Clocks.rank_finish_le_entry",
+      "GTAll.Clocks.rank_jump_and_cost_agree",
+      "GTAll.Clocks.rank_mark_counts_adapted",
+      "GTAll.Clocks.rank_weight_zero_before_entry",
+      "GTAll.Clocks.residual_clock_martingale_and_bracket",
+      "GTAll.Clocks.residual_count_compensator",
+      "GTAll.Clocks.single_physical_rank_square_martingale",
+      "GTAll.Clocks.stage_antiderivative_martingale",
+      "GTAll.Clocks.stage_exposure_is_calendar_cost",
+      "GTAll.Clocks.stage_square_antiderivative_martingale",
+      "GTAll.Clocks.stopped_records_take_rank",
+      "GTAll.Clocks.sum_finite_martingales",
+      "GTAll.Clocks.unstandardize_gap",
+      "GTAll.Clocks.weighted_at_all_physical_ranks",
+      "GTAll.Clocks.weighted_at_each_physical_rank",
+      "GTAll.Clocks.weighted_at_random_physical_rank",
+      "GTAll.Clocks.weighted_at_rank_adapted",
+      "GTAll.Clocks.weighted_at_rank_integrable",
+      "GTAll.Clocks.weighted_rank_uniform_bound"
+    ]
+  },
+  {
+    "name": "v59-supplement-original-nonseed-first-hit-martingales-and-compact-volterra-price",
+    "sha256": "56bc9d25fe1ac63d345b2693f913384fb2f27d80e1557395e2557579c14dc606",
+    "new_public_theorems": [
+      "GTAll.Clocks.first_hit_absolute_mean",
+      "GTAll.Clocks.first_hit_brownian_compact_error",
+      "GTAll.Clocks.first_row_volterra_and_expected_uniform_error",
+      "GTAll.Clocks.original_first_hit_uniform_approximation",
+      "GTAll.Clocks.row_drift_measurable"
+    ]
+  },
+  {
+    "name": "v59-supplement-original-physical-one-and-two-sided-optimized-clock-crossings",
+    "sha256": "1ae0ccb2268473e23844699a559b538727ecb646de72c3939d5a69202527cf51",
+    "new_public_theorems": [
+      "GTAll.Clocks.actual_jump_pay_const_mul",
+      "GTAll.Clocks.calendar_cost_continuous",
+      "GTAll.Clocks.countable_physical_ville",
+      "GTAll.Clocks.exponential_increment_is_martingale",
+      "GTAll.Clocks.exponential_single_stage",
+      "GTAll.Clocks.exposure_bernstein_bound",
+      "GTAll.Clocks.finite_physical_ville",
+      "GTAll.Clocks.frozen_predecessor_sum",
+      "GTAll.Clocks.jump_path_right_continuous",
+      "GTAll.Clocks.martingale_adapted_indistinguishable",
+      "GTAll.Clocks.original_free_end_maximal_price",
+      "GTAll.Clocks.original_one_sided_clock_crossing",
+      "GTAll.Clocks.original_optimized_clock_crossing",
+      "GTAll.Clocks.original_predictable_weighted_bracket",
+      "GTAll.Clocks.original_random_rank_compensated_count",
+      "GTAll.Clocks.original_stopped_jump_integrating_factor",
+      "GTAll.Clocks.original_two_sided_clock_crossing",
+      "GTAll.Clocks.past_predictable_section_adapted",
+      "GTAll.Clocks.physical_exp_jump_primitives",
+      "GTAll.Clocks.physical_exponential_in_original_filtration",
+      "GTAll.Clocks.physical_exponential_path_properties",
+      "GTAll.Clocks.physical_exponential_telescope",
+      "GTAll.Clocks.physical_free_end_in_original_filtration",
+      "GTAll.Clocks.physical_random_stop_free_end_bracket",
+      "GTAll.Clocks.physical_rank_exponential_martingale",
+      "GTAll.Clocks.physical_ville_over_calendar",
+      "GTAll.Clocks.predictable_space_eq_standard_rectangles"
+    ]
+  },
+  {
+    "name": "v59-supplement-original-stopped-marked-history-and-first-clock-bracket",
+    "sha256": "d237755ab314b707132b18b2d10d7c89c77e5495d447f139fe2d08ac3621e857",
+    "new_public_theorems": [
+      "GTAll.Clocks.original_first_marked_martingale",
+      "GTAll.Clocks.original_marked_clock_martingale_and_bracket",
+      "GTAll.Clocks.original_residual_gap_law",
+      "GTAll.Clocks.reported_first_measurable",
+      "GTAll.Clocks.stopped_single_bracket_paths"
+    ]
+  },
+  {
+    "name": "v59-supplement-printed-immutable-seed-examples-both-graph-laws-and-uniform-two-hit-limit",
+    "sha256": "cd5cfdcb63aab02350e55636217c9f875da30484bc191e2ecc00a88446e92a1c",
+    "new_public_theorems": [
+      "GTAll.ClockMargins.actual_immutable_prescribed_fraction",
+      "GTAll.ClockMargins.printed_stable_er_fraction",
+      "GTAll.ClockMargins.printed_stable_prescribed_fraction",
+      "GTAll.ClockMargins.stable_er_center_units",
+      "GTAll.ClockMargins.stable_half_failure",
+      "GTAll.ClockMargins.stable_list_center_units",
+      "GTAll.ClockMargins.stable_prescribed_lower_endpoint",
+      "GTAll.ClockMargins.stable_rounded_seed_parameters",
+      "GTAll.ERCenter.immutable_all_graphs_upper",
+      "GTAll.ERCenter.immutable_atom_below_order",
+      "GTAll.ERCenter.immutable_graph_card",
+      "GTAll.ERCenter.immutable_graph_sample_upper",
+      "GTAll.ERCenter.immutable_stable_upper_limit",
+      "GTAll.ERCenter.immutable_two_sided_cost",
+      "GTAll.ERCenter.stable_fraction_lower_endpoint",
+      "GTAll.ERFixedMargin.actual_immutable_er_fraction",
+      "GTAll.ERFixedMargin.leave_one_uniform_two_hit",
+      "GTAll.ERFixedMargin.poisson_two_hit_exact"
+    ]
+  },
+  {
+    "name": "v59-supplement-printed-physical-predictable-bracket-and-exponential-martingale",
+    "sha256": "bd9393730c74c736c064380fad473649a6ce8a4adc3902defee4b42f03275149",
+    "new_public_theorems": [
+      "GTAll.Clocks.number_of_original_rings",
+      "GTAll.Clocks.original_counting_intensity"
+    ]
+  },
+  {
+    "name": "v59-supplement-signed-arrival-continuum-supremum-and-uniform-maximum-counterexample",
+    "sha256": "01477306bac3a2a57d3a66ece83bcb0307f832479f96918e06439b4d5ed79c4e",
+    "new_public_theorems": [
+      "GTAll.Path.signed_arrivals",
+      "GTAll.Path.signed_arrivals_continuum",
+      "GTAll.Path.signed_independent_grid",
+      "GTAll.Path.uniform_arrival_maximum_exception"
+    ]
+  },
+  {
+    "name": "v59-supplement-uniform-residual-simple-graph-oriented-switch-and-forbidden-edge-price",
+    "sha256": "fa0a5d1c162101ab8bf2b1cef18a8aa12e3ace336645374ae9c5d714b40b3267",
+    "new_public_theorems": [
+      "GTAll.Enumeration.recover_forced_partner",
+      "GTAll.Enumeration.residual_oriented_switch_exclusions",
+      "GTAll.Enumeration.residual_partner_switch_count",
+      "GTAll.Enumeration.residual_simple_edge_count",
+      "GTAll.Enumeration.uniform_residual_forbidden_edge_price",
+      "GTAll.Enumeration.uniform_residual_simple_edge_price"
+    ]
+  }
+]
