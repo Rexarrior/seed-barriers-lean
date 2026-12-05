@@ -1,0 +1,9 @@
+name = "prescribed_face"
+defaultTargets = ["PrescribedFace"]
+
+[[require]]
+name = "hypercube_percolation"
+path = ".lake/packages/hypercube-four-neighbours-lean"
+
+[[lean_lib]]
+name = "PrescribedFace"
