@@ -30,3 +30,7 @@ At threshold three the classification covers every pair of nonnegative dimension
 - [SmallCases.lean](PrescribedFace/SmallCases.lean) gives each exceptional equality. [PrescribedFace.lean](PrescribedFace.lean) exports both main theorems without hypotheses.
 
 The finite tables are witness data. Lean checks the initial sites, infection orders, obstruction masks and exhaustive classifications by kernel reduction. Building and auditing requires no generator or external solver.
+
+## Python certificates
+
+Run `python3 anc/verify.py` from this directory with Python 3.10 or later to reproduce the manuscript's finite checks independently of Lean.
