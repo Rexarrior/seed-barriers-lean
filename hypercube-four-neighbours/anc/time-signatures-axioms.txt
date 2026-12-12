@@ -1,0 +1,1195 @@
+Hypercube.EvenNested.label : ℕ → ℕ → ℕ
+'Hypercube.EvenNested.label' does not depend on any axioms
+Hypercube.EvenNested.label_bounds : ∀ (i j : Fin 4) (a : Fin 64),
+  i ≤ j → Hypercube.EvenNested.label ↑i ↑a ≤ Hypercube.EvenNested.label ↑j ↑a ∧ Hypercube.EvenNested.label ↑j ↑a ≤ ↑j
+'Hypercube.EvenNested.label_bounds' does not depend on any axioms
+@Hypercube.EvenNested.step_mem : ∀ {q : ℕ} (D : Hypercube.Nested.Family (6 * q)) (r : ℕ) (a : Hypercube.Nested.Cube 6)
+  (x : Hypercube.Nested.Cube (6 * q)),
+  Fin.append a x ∈ (Hypercube.EvenNested.step q D).S r ↔
+    x ∈ D.S (Hypercube.EvenNested.label r (Hypercube.Nested.addressCode a))
+'Hypercube.EvenNested.step_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.EvenSections.Row : ℕ → Type
+'Hypercube.EvenSections.Row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.Row.label : {k : ℕ} → Hypercube.EvenSections.Row k → Hypercube.Fibres.Cube k → ℕ
+'Hypercube.EvenSections.Row.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.Row.label_bounded : ∀ {k : ℕ} (R : Hypercube.EvenSections.Row k) (a : Hypercube.Fibres.Cube k),
+  R.label a ≤ 4
+'Hypercube.EvenSections.Row.label_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.Row.place : {k t : ℕ} →
+  Hypercube.EvenSections.Row k → Hypercube.Even.Family t → Set (Hypercube.Fibres.Cube (k + t))
+'Hypercube.EvenSections.Row.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.Row.place_cost : ∀ {k t : ℕ} (R : Hypercube.EvenSections.Row k) (D : Hypercube.Even.Family t),
+  t % 6 = 0 → (R.place D).ncard = Hypercube.Budget.target (k + t)
+'Hypercube.EvenSections.Row.place_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.Row.place_keep : ∀ {k b d : ℕ} (R : Hypercube.EvenSections.Row k) (B : Hypercube.Even.Family b)
+  (D : Hypercube.Even.Family d) (e : Hypercube.Fibres.Cube b ↪ Hypercube.Fibres.Cube d),
+  (∀ j ≤ 4, ⇑e '' B.S j ⊆ D.S j) → ⇑(Hypercube.EvenSections.keepPrefix✝ k e) '' R.place B ⊆ R.place D
+'Hypercube.EvenSections.Row.place_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.Row.place_mem : ∀ {k t : ℕ} (R : Hypercube.EvenSections.Row k) (D : Hypercube.Even.Family t)
+  (a : Hypercube.Fibres.Cube k) (x : Hypercube.Fibres.Cube t), Fin.append a x ∈ R.place D ↔ x ∈ D.S (R.label a)
+'Hypercube.EvenSections.Row.place_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.Row.place_percolates : ∀ {k t : ℕ} (R : Hypercube.EvenSections.Row k)
+  (D : Hypercube.Even.Family t),
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+    (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube (k + t)) 4 (R.place D)
+'Hypercube.EvenSections.Row.place_percolates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.Row.place_radius : ∀ {k t : ℕ} (R : Hypercube.EvenSections.Row k) (D : Hypercube.Even.Family t),
+  (∀ j ≤ 3, ∀ x ∈ D.S j, Hypercube.Time.dist x (Hypercube.Alignment.zero t) ≤ 2 * (j - 1)) →
+    (∀ x ∈ D.S 4, Hypercube.Time.dist x (Hypercube.Alignment.zero t) ≤ 8) →
+      ∀ v ∈ R.place D, Hypercube.Time.dist v (Hypercube.Alignment.zero (k + t)) ≤ 8
+'Hypercube.EvenSections.Row.place_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.append_adj_cases : ∀ {k t : ℕ} {a b : Hypercube.Fibres.Cube k} {x y : Hypercube.Fibres.Cube t},
+  (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube (k + t)).Adj (Fin.append a x)
+      (Fin.append b y) →
+    (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube k).Adj a b ∧ x = y ∨
+      a = b ∧ (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube t).Adj x y
+'Hypercube.EvenSections.append_adj_cases' depends on axioms: [propext, Quot.sound]
+@Hypercube.EvenSections.centeredFrame : {k : ℕ} →
+  Hypercube.Fibres.Cube k →
+    (t : ℕ) →
+      Hypercube.Fibres.Frame k t
+        (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube (k + t))
+'Hypercube.EvenSections.centeredFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.EvenSections.dim_eq : ∀ (base n : ℕ), Hypercube.EvenSections.dim base n = base + 12 * n
+'Hypercube.EvenSections.dim_eq' depends on axioms: [propext, Quot.sound]
+@Hypercube.EvenSections.dist_append : ∀ {k t : ℕ} (a b : Hypercube.Fibres.Cube k) (x y : Hypercube.Fibres.Cube t),
+  Hypercube.Time.dist (Fin.append a x) (Fin.append b y) = Hypercube.Time.dist a b + Hypercube.Time.dist x y
+'Hypercube.EvenSections.dist_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.dist_eq_zero : ∀ {d : ℕ} {x y : Hypercube.Fibres.Cube d}, Hypercube.Time.dist x y = 0 ↔ x = y
+'Hypercube.EvenSections.dist_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.dist_le_dim : ∀ {d : ℕ} (x y : Hypercube.Fibres.Cube d), Hypercube.Time.dist x y ≤ d
+'Hypercube.EvenSections.dist_le_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.dist_shift : ∀ {d : ℕ} (c x y : Hypercube.Fibres.Cube d),
+  Hypercube.Time.dist ((Hypercube.EvenSections.shift c) x) y =
+    Hypercube.Time.dist x ((Hypercube.EvenSections.shift c) y)
+'Hypercube.EvenSections.dist_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.EvenSections.even_localized_time : ∀ (d : ℕ),
+  d % 2 = 0 → ∀ (o : Hypercube.Fibres.Cube d), Hypercube.Time.tR d 8 o ≤ ↑(2 ^ 54 + (d - 3))
+'Hypercube.EvenSections.even_localized_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.EvenSections.even_witness : ∀ (d : ℕ),
+  d % 2 = 0 →
+    ∃ A,
+      A.ncard =
+          OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.m
+            (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 ∧
+        (∀ x ∈ A, Hypercube.Time.dist x (Hypercube.Alignment.zero d) ≤ 8) ∧
+          ∀ (x : Hypercube.Fibres.Cube d),
+            ∃ b ≤ 18 + 12 * Hypercube.Time.dist x (Hypercube.Alignment.zero d),
+              ∃ e,
+                Hypercube.EvenSections.CoordinateSection ⇑e ∧
+                  (∀ {u v : Fin b → Bool},
+                      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube b).Adj u v →
+                        (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d).Adj (e u)
+                          (e v)) ∧
+                    ∃ B,
+                      OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+                          (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube b) 4 B ∧
+                        ⇑e '' B ⊆ A ∧ x ∈ Set.range ⇑e
+'Hypercube.EvenSections.even_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.EvenSections.family : (base n : ℕ) →
+  base = 0 ∨ base = 6 → Hypercube.Even.Family (Hypercube.EvenSections.dim base n)
+'Hypercube.EvenSections.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.EvenSections.familyWith : Hypercube.EvenSections.Row 12 →
+  (base : ℕ) → base = 0 ∨ base = 6 → (n : ℕ) → Hypercube.Even.Family (Hypercube.EvenSections.dim base n)
+'Hypercube.EvenSections.familyWith' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.EvenSections.familyWith_one : ∀ (R : Hypercube.EvenSections.Row 12) {base n : ℕ} (hb : base = 0 ∨ base = 6),
+  (Hypercube.EvenSections.familyWith R base hb n).S 1 = {Hypercube.Alignment.zero (Hypercube.EvenSections.dim base n)}
+'Hypercube.EvenSections.familyWith_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.EvenSections.familyWith_radius : ∀ (R : Hypercube.EvenSections.Row 12) {base n : ℕ}
+  (hb : base = 0 ∨ base = 6),
+  ∀ v ∈ (Hypercube.EvenSections.familyWith R base hb n).S 4,
+    Hypercube.Time.dist v (Hypercube.Alignment.zero (Hypercube.EvenSections.dim base n)) ≤ 8
+'Hypercube.EvenSections.familyWith_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.family_lower_radius : ∀ {base n : ℕ} (hb : base = 0 ∨ base = 6),
+  ∀ j ≤ 3,
+    ∀ x ∈ (Hypercube.EvenSections.family base n hb).S j,
+      Hypercube.Time.dist x (Hypercube.Alignment.zero (Hypercube.EvenSections.dim base n)) ≤ 2 * (j - 1)
+'Hypercube.EvenSections.family_lower_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.family_one : ∀ {base n : ℕ} (hb : base = 0 ∨ base = 6),
+  (Hypercube.EvenSections.family base n hb).S 1 = {Hypercube.Alignment.zero (Hypercube.EvenSections.dim base n)}
+'Hypercube.EvenSections.family_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.family_radius : ∀ {base n : ℕ} (hb : base = 0 ∨ base = 6),
+  ∀ x ∈ (Hypercube.EvenSections.family base n hb).S 4,
+    Hypercube.Time.dist x (Hypercube.Alignment.zero (Hypercube.EvenSections.dim base n)) ≤ 8
+'Hypercube.EvenSections.family_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.iter_image : ∀ {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {G : SimpleGraph V}
+  {H : SimpleGraph W} (e : V ↪ W),
+  (∀ {x y : V}, G.Adj x y → H.Adj (e x) (e y)) →
+    ∀ {A : Set V} {B : Set W},
+      ⇑e '' A ⊆ B →
+        ∀ (r n : ℕ),
+          ⇑e '' OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter G r A n ⊆
+            OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter H r B n
+'Hypercube.EvenSections.iter_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.EvenSections.lower : (base : ℕ) →
+  base = 0 ∨ base = 6 → (n : ℕ) → Hypercube.Nested.Family (Hypercube.EvenSections.dim base n)
+'Hypercube.EvenSections.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.lower_central_mem : ∀ {base n : ℕ} (hb : base = 0 ∨ base = 6),
+  ∀ r ≤ 3,
+    ∀ (x : Hypercube.Fibres.Cube (Hypercube.EvenSections.dim base n)),
+      Fin.append (Hypercube.Alignment.zero 12) x ∈ (Hypercube.EvenSections.lower base hb (n + 1)).S r ↔
+        x ∈ (Hypercube.EvenSections.lower base hb n).S r
+'Hypercube.EvenSections.lower_central_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.lower_one : ∀ {base n : ℕ} (hb : base = 0 ∨ base = 6),
+  (Hypercube.EvenSections.lower base hb n).S 1 = {Hypercube.Alignment.zero (Hypercube.EvenSections.dim base n)}
+'Hypercube.EvenSections.lower_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.lower_radius : ∀ {base n : ℕ} (hb : base = 0 ∨ base = 6),
+  ∀ r ≤ 3,
+    ∀ x ∈ (Hypercube.EvenSections.lower base hb n).S r,
+      Hypercube.Time.dist x (Hypercube.Alignment.zero (Hypercube.EvenSections.dim base n)) ≤ 2 * (r - 1)
+'Hypercube.EvenSections.lower_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.EvenSections.row12 : Hypercube.EvenSections.Row 12
+'Hypercube.EvenSections.row12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.EvenSections.row4 : Hypercube.EvenSections.Row 4
+'Hypercube.EvenSections.row4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.EvenSections.row8 : Hypercube.EvenSections.Row 8
+'Hypercube.EvenSections.row8' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.EvenSections.shift : {d : ℕ} →
+  Hypercube.Fibres.Cube d → Hypercube.Alignment.Cube d ≃ Hypercube.Alignment.Cube d
+'Hypercube.EvenSections.shift' depends on axioms: [propext, Quot.sound]
+Hypercube.EvenSections.suffix_section : ∀ (base n : ℕ) (hb : base = 0 ∨ base = 6)
+  (T : List (Hypercube.Fibres.Cube (Hypercube.EvenSections.dim base n))),
+  ∃ b,
+    Hypercube.EvenSections.dim base b ≤
+        base +
+          12 *
+            (List.map (fun x => Hypercube.Time.dist x (Hypercube.Alignment.zero (Hypercube.EvenSections.dim base n)))
+                T).sum ∧
+      ∃ e,
+        (∀ {x y : Fin (Hypercube.EvenSections.dim base b) → Bool},
+            (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube
+                    (Hypercube.EvenSections.dim base b)).Adj
+                x y →
+              (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube
+                    (Hypercube.EvenSections.dim base n)).Adj
+                (e x) (e y)) ∧
+          e (Hypercube.Alignment.zero (Hypercube.EvenSections.dim base b)) =
+              Hypercube.Alignment.zero (Hypercube.EvenSections.dim base n) ∧
+            (∀ x ∈ T, x ∈ Set.range ⇑e) ∧
+              ∀ j ≤ 4,
+                ⇑e '' (Hypercube.EvenSections.family base b hb).S j ⊆ (Hypercube.EvenSections.family base n hb).S j
+'Hypercube.EvenSections.suffix_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.ExteriorSections.Base.NoSpareZeros : {m q : ℕ} → Hypercube.ExteriorSections.Base m q → Prop
+'Hypercube.ExteriorSections.Base.NoSpareZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.ExteriorSections.Blocks.embed : {m s k : ℕ} →
+  Hypercube.ExteriorSections.Blocks s k →
+    Hypercube.MarkedFamily.Cube (Hypercube.ExteriorSections.Width m s) →
+      Hypercube.MarkedFamily.Cube (Hypercube.ExteriorSections.Width m k)
+'Hypercube.ExteriorSections.Blocks.embed' depends on axioms: [propext, Quot.sound]
+@Hypercube.ExteriorSections.Blocks.embed_dist : ∀ {m s k : ℕ} (p : Hypercube.ExteriorSections.Blocks s k)
+  (a b : Hypercube.MarkedFamily.Cube (Hypercube.ExteriorSections.Width m s)),
+  Hypercube.Time.dist (p.embed a) (p.embed b) = Hypercube.Time.dist a b
+'Hypercube.ExteriorSections.Blocks.embed_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.ExteriorSections.Blocks.embed_injective : ∀ {m s k : ℕ} (p : Hypercube.ExteriorSections.Blocks s k),
+  Function.Injective p.embed
+'Hypercube.ExteriorSections.Blocks.embed_injective' depends on axioms: [propext, Quot.sound]
+@Hypercube.ExteriorSections.Blocks.embed_nearPair : ∀ {m s k : ℕ} (p : Hypercube.ExteriorSections.Blocks s k)
+  (b : Hypercube.MarkedFamily.Cube (2 * m)) (a : Hypercube.MarkedFamily.Cube (Hypercube.ExteriorSections.Width m s)),
+  Hypercube.ExteriorSections.nearPair (Hypercube.ExteriorSections.centre b s) a →
+    Hypercube.ExteriorSections.nearPair (Hypercube.ExteriorSections.centre b k) (p.embed a)
+'Hypercube.ExteriorSections.Blocks.embed_nearPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.ExteriorSections.Blocks.embed_paid : ∀ {m s k : ℕ} (p : Hypercube.ExteriorSections.Blocks s k)
+  (b : Hypercube.MarkedFamily.Cube (2 * m))
+  (S : Finset (Hypercube.MarkedFamily.Cube 3 × Hypercube.MarkedFamily.Cube (2 * m))) (z : Hypercube.MarkedFamily.Cube 3)
+  (a : Hypercube.MarkedFamily.Cube (Hypercube.ExteriorSections.Width m s)),
+  (z, a) ∈ Hypercube.ExteriorSections.paidSites b S s → (z, p.embed a) ∈ Hypercube.ExteriorSections.paidSites b S k
+'Hypercube.ExteriorSections.Blocks.embed_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.ExteriorSections.Blocks.fullEmbed : {m s k : ℕ} →
+  Hypercube.ExteriorSections.Blocks s k →
+    Hypercube.MarkedFamily.Cube (3 + Hypercube.ExteriorSections.Width m s) →
+      Hypercube.MarkedFamily.Cube (3 + Hypercube.ExteriorSections.Width m k)
+'Hypercube.ExteriorSections.Blocks.fullEmbed' depends on axioms: [propext, Quot.sound]
+@Hypercube.ExteriorSections.Blocks.fullEmbed_adj : ∀ {m s k : ℕ} (p : Hypercube.ExteriorSections.Blocks s k)
+  {u v : Hypercube.MarkedFamily.Cube (3 + Hypercube.ExteriorSections.Width m s)},
+  Hypercube.MarkedFamily.adj (3 + Hypercube.ExteriorSections.Width m s) u v →
+    Hypercube.MarkedFamily.adj (3 + Hypercube.ExteriorSections.Width m k) (p.fullEmbed u) (p.fullEmbed v)
+'Hypercube.ExteriorSections.Blocks.fullEmbed_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.ExteriorSections.Blocks.fullEmbed_injective : ∀ {m s k : ℕ} (p : Hypercube.ExteriorSections.Blocks s k),
+  Function.Injective p.fullEmbed
+'Hypercube.ExteriorSections.Blocks.fullEmbed_injective' depends on axioms: [propext, Quot.sound]
+Hypercube.ExteriorSections.Family : ℕ → ℕ → Type
+'Hypercube.ExteriorSections.Family' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.ExteriorSections.HasSection : {n : ℕ} →
+  Hypercube.MarkedFamily.Cube n →
+    Finset (Hypercube.MarkedFamily.Cube 3 × Hypercube.MarkedFamily.Cube n) → Hypercube.MarkedFamily.Cube n → Prop
+'Hypercube.ExteriorSections.HasSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.Patch.active : ∀ x < 2048, Hypercube.Marked.Active 11 Hypercube.ExteriorSections.Patch.seed x
+'Hypercube.ExteriorSections.Patch.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.Patch.card_points : Hypercube.ExteriorSections.Patch.points.card = 21
+'Hypercube.ExteriorSections.Patch.card_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.Patch.contains : Hypercube.Extension.Z × Hypercube.Extension.Y → Prop
+'Hypercube.ExteriorSections.Patch.contains' does not depend on any axioms
+Hypercube.ExteriorSections.Patch.decode_encode : ∀ (p : Hypercube.Extension.Z × Hypercube.Extension.Y),
+  Hypercube.Extension.decode (Hypercube.Extension.encode p) = p
+'Hypercube.ExteriorSections.Patch.decode_encode' depends on axioms: [propext, Quot.sound]
+Hypercube.ExteriorSections.Patch.fills : Hypercube.Extension.Fills 4
+  (Hypercube.Extension.Box Hypercube.Extension.gz Hypercube.Extension.gy) fun v =>
+  v.1 = 0 ∨ v.2 ∈ Hypercube.Extension.stars ∨ Hypercube.ExteriorSections.Patch.contains v
+'Hypercube.ExteriorSections.Patch.fills' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.Patch.mem_points : ∀ (p : Hypercube.Extension.Z × Hypercube.Extension.Y),
+  p ∈ Hypercube.ExteriorSections.Patch.points ↔ Hypercube.ExteriorSections.Patch.contains p
+'Hypercube.ExteriorSections.Patch.mem_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.Patch.points : Finset (Hypercube.Extension.Z × Hypercube.Extension.Y)
+'Hypercube.ExteriorSections.Patch.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.ExteriorSections.Patch.restricted : ∀ {p : Hypercube.Extension.Z × Hypercube.Extension.Y},
+  Hypercube.ExteriorSections.Patch.contains p → p.1 ∉ [0, 1, 2, 4] ∧ p.2 ∉ Hypercube.Extension.stars
+'Hypercube.ExteriorSections.Patch.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.Patch.seed : ℕ → Bool
+'Hypercube.ExteriorSections.Patch.seed' does not depend on any axioms
+Hypercube.ExteriorSections.Patch.sites : List ℕ
+'Hypercube.ExteriorSections.Patch.sites' does not depend on any axioms
+Hypercube.ExteriorSections.Width : ℕ → ℕ → ℕ
+'Hypercube.ExteriorSections.Width' does not depend on any axioms
+Hypercube.ExteriorSections.base10q2 : Hypercube.ExteriorSections.Base 5 2
+'Hypercube.ExteriorSections.base10q2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base10q2_card : Hypercube.ExteriorSections.base10q2.paid.card = 62
+'Hypercube.ExteriorSections.base10q2_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base10q2_noSpareZeros : Hypercube.ExteriorSections.base10q2.NoSpareZeros
+'Hypercube.ExteriorSections.base10q2_noSpareZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base10q3 : Hypercube.ExteriorSections.Base 5 3
+'Hypercube.ExteriorSections.base10q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base10q3_card : Hypercube.ExteriorSections.base10q3.paid.card = 62
+'Hypercube.ExteriorSections.base10q3_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base10q3_noSpareZeros : Hypercube.ExteriorSections.base10q3.NoSpareZeros
+'Hypercube.ExteriorSections.base10q3_noSpareZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base4q2 : Hypercube.ExteriorSections.Base 2 2
+'Hypercube.ExteriorSections.base4q2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base4q2_card : Hypercube.ExteriorSections.base4q2.paid.card = 19
+'Hypercube.ExteriorSections.base4q2_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base4q2_noSpareZeros : Hypercube.ExteriorSections.base4q2.NoSpareZeros
+'Hypercube.ExteriorSections.base4q2_noSpareZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base4q3 : Hypercube.ExteriorSections.Base 2 3
+'Hypercube.ExteriorSections.base4q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base4q3_card : Hypercube.ExteriorSections.base4q3.paid.card = 19
+'Hypercube.ExteriorSections.base4q3_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base4q3_noSpareZeros : Hypercube.ExteriorSections.base4q3.NoSpareZeros
+'Hypercube.ExteriorSections.base4q3_noSpareZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base6q2 : Hypercube.ExteriorSections.Base 3 2
+'Hypercube.ExteriorSections.base6q2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base6q2_card : Hypercube.ExteriorSections.base6q2.paid.card = 30
+'Hypercube.ExteriorSections.base6q2_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base6q2_noSpareZeros : Hypercube.ExteriorSections.base6q2.NoSpareZeros
+'Hypercube.ExteriorSections.base6q2_noSpareZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base6q3 : Hypercube.ExteriorSections.Base 3 3
+'Hypercube.ExteriorSections.base6q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base6q3_card : Hypercube.ExteriorSections.base6q3.paid.card = 30
+'Hypercube.ExteriorSections.base6q3_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base6q3_noSpareZeros : Hypercube.ExteriorSections.base6q3.NoSpareZeros
+'Hypercube.ExteriorSections.base6q3_noSpareZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base8q2 : Hypercube.ExteriorSections.Base 4 2
+'Hypercube.ExteriorSections.base8q2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base8q2_card : Hypercube.ExteriorSections.base8q2.paid.card = 44
+'Hypercube.ExteriorSections.base8q2_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base8q2_noSpareZeros : Hypercube.ExteriorSections.base8q2.NoSpareZeros
+'Hypercube.ExteriorSections.base8q2_noSpareZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base8q3 : Hypercube.ExteriorSections.Base 4 3
+'Hypercube.ExteriorSections.base8q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base8q3_card : Hypercube.ExteriorSections.base8q3.paid.card = 44
+'Hypercube.ExteriorSections.base8q3_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.base8q3_noSpareZeros : Hypercube.ExteriorSections.base8q3.NoSpareZeros
+'Hypercube.ExteriorSections.base8q3_noSpareZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.ExteriorSections.bounded_section : ∀ {m k : ℕ},
+  2 * m ≤ 10 →
+    ∀ (b : Hypercube.MarkedFamily.Cube (2 * m))
+      (S : Finset (Hypercube.MarkedFamily.Cube 3 × Hypercube.MarkedFamily.Cube (2 * m))),
+      (Hypercube.Extension.Fills 4
+          (Hypercube.Extension.Box (Hypercube.MarkedFamily.adj 3) (Hypercube.MarkedFamily.adj (2 * m))) fun v =>
+          v.1 = Hypercube.MarkedFamily.zeroCube ∨ v ∈ S) →
+        ∀ (z : Hypercube.MarkedFamily.Cube 3) (x : Hypercube.MarkedFamily.Cube (Hypercube.ExteriorSections.Width m k)),
+          Hypercube.Time.dist (Fin.append z x)
+                (Fin.append Hypercube.MarkedFamily.zeroCube (Hypercube.ExteriorSections.centre b k)) ≤
+              3 →
+            ∃ s p u,
+              s ≤ 3 ∧
+                3 + Hypercube.ExteriorSections.Width m s ≤ 37 ∧
+                  p.embed u = x ∧
+                    (∀ (a : Hypercube.MarkedFamily.Cube (Hypercube.ExteriorSections.Width m s)),
+                        Hypercube.Time.dist (Fin.append Hypercube.MarkedFamily.zeroCube (p.embed a))
+                            (Fin.append Hypercube.MarkedFamily.zeroCube (Hypercube.ExteriorSections.centre b k)) ≤
+                          34) ∧
+                      (∀ (a : Hypercube.MarkedFamily.Cube (Hypercube.ExteriorSections.Width m s))
+                          (w : Hypercube.MarkedFamily.Cube 3),
+                          (w, a) ∈ Hypercube.ExteriorSections.paidSites b S s →
+                            (w, p.embed a) ∈ Hypercube.ExteriorSections.paidSites b S k) ∧
+                        Hypercube.Extension.Fills 4
+                          (Hypercube.MarkedFamily.adj (3 + Hypercube.ExteriorSections.Width m s)) fun v =>
+                          have a := (Fin.appendEquiv 3 (Hypercube.ExteriorSections.Width m s)).symm v;
+                          a.1 = Hypercube.MarkedFamily.zeroCube ∨ a ∈ Hypercube.ExteriorSections.paidSites b S s
+'Hypercube.ExteriorSections.bounded_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.ExteriorSections.centre : {m : ℕ} →
+  Hypercube.MarkedFamily.Cube (2 * m) → (k : ℕ) → Hypercube.MarkedFamily.Cube (Hypercube.ExteriorSections.Width m k)
+'Hypercube.ExteriorSections.centre' depends on axioms: [propext, Quot.sound]
+@Hypercube.ExteriorSections.dist_append : ∀ {n k : ℕ} (a b : Hypercube.MarkedFamily.Cube n)
+  (x y : Hypercube.MarkedFamily.Cube k),
+  Hypercube.Time.dist (Fin.append a x) (Fin.append b y) = Hypercube.Time.dist a b + Hypercube.Time.dist x y
+'Hypercube.ExteriorSections.dist_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.ExteriorSections.dist_le_width : ∀ {n : ℕ} (a b : Hypercube.MarkedFamily.Cube n), Hypercube.Time.dist a b ≤ n
+'Hypercube.ExteriorSections.dist_le_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.ExteriorSections.exists_blocks : ∀ {m : ℕ} (b : Hypercube.MarkedFamily.Cube (2 * m)) {k : ℕ}
+  (x : Hypercube.MarkedFamily.Cube (Hypercube.ExteriorSections.Width m k)),
+  ∃ s p u, s ≤ Hypercube.Time.dist x (Hypercube.ExteriorSections.centre b k) ∧ p.embed u = x
+'Hypercube.ExteriorSections.exists_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.familyOfBases : (n q : ℕ) →
+  4 ≤ n →
+    Even n → ((m : ℕ) → 2 ≤ m → m ≤ 5 → Hypercube.ExteriorSections.Base m q) → Hypercube.ExteriorSections.Family n q
+'Hypercube.ExteriorSections.familyOfBases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.ExteriorSections.hasSection : ∀ {m k : ℕ},
+  2 * m ≤ 10 →
+    ∀ (b : Hypercube.MarkedFamily.Cube (2 * m))
+      (S : Finset (Hypercube.MarkedFamily.Cube 3 × Hypercube.MarkedFamily.Cube (2 * m))),
+      (Hypercube.Extension.Fills 4
+          (Hypercube.Extension.Box (Hypercube.MarkedFamily.adj 3) (Hypercube.MarkedFamily.adj (2 * m))) fun v =>
+          v.1 = Hypercube.MarkedFamily.zeroCube ∨ v ∈ S) →
+        ∀ (x : Hypercube.MarkedFamily.Cube (Hypercube.ExteriorSections.Width m k)),
+          Hypercube.Time.dist x (Hypercube.ExteriorSections.centre b k) ≤ 3 →
+            Hypercube.ExteriorSections.HasSection (Hypercube.ExteriorSections.centre b k)
+              (Hypercube.ExteriorSections.paidSites b S k) x
+'Hypercube.ExteriorSections.hasSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.ExteriorSections.nearPair : {n : ℕ} → Hypercube.MarkedFamily.Cube n → Hypercube.MarkedFamily.Cube n → Prop
+'Hypercube.ExteriorSections.nearPair' does not depend on any axioms
+@Hypercube.ExteriorSections.ofBase : {m q : ℕ} →
+  Hypercube.ExteriorSections.Base m q →
+    (k : ℕ) → Hypercube.ExteriorSections.Family (Hypercube.ExteriorSections.Width m k) q
+'Hypercube.ExteriorSections.ofBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.ExteriorSections.paidSites : {m : ℕ} →
+  Hypercube.MarkedFamily.Cube (2 * m) →
+    Finset (Hypercube.MarkedFamily.Cube 3 × Hypercube.MarkedFamily.Cube (2 * m)) →
+      (k : ℕ) →
+        Finset (Hypercube.MarkedFamily.Cube 3 × Hypercube.MarkedFamily.Cube (Hypercube.ExteriorSections.Width m k))
+'Hypercube.ExteriorSections.paidSites' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.ExteriorSections.paidSites_fills : ∀ {m : ℕ} (b : Hypercube.MarkedFamily.Cube (2 * m))
+  (S : Finset (Hypercube.MarkedFamily.Cube 3 × Hypercube.MarkedFamily.Cube (2 * m))),
+  (Hypercube.Extension.Fills 4
+      (Hypercube.Extension.Box (Hypercube.MarkedFamily.adj 3) (Hypercube.MarkedFamily.adj (2 * m))) fun v =>
+      v.1 = Hypercube.MarkedFamily.zeroCube ∨ v ∈ S) →
+    ∀ (k : ℕ),
+      Hypercube.Extension.Fills 4
+        (Hypercube.Extension.Box (Hypercube.MarkedFamily.adj 3)
+          (Hypercube.MarkedFamily.adj (Hypercube.ExteriorSections.Width m k)))
+        fun v => v.1 = Hypercube.MarkedFamily.zeroCube ∨ v ∈ Hypercube.ExteriorSections.paidSites b S k
+'Hypercube.ExteriorSections.paidSites_fills' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.ExteriorSections.width_eq : ∀ (m k : ℕ), Hypercube.ExteriorSections.Width m k = 2 * m + 8 * k
+'Hypercube.ExteriorSections.width_eq' depends on axioms: [propext]
+Hypercube.Fibres.paperHelpers12 : ℕ → Bool
+'Hypercube.Fibres.paperHelpers12' does not depend on any axioms
+Hypercube.Fibres.paperHelpers8 : ℕ → Bool
+'Hypercube.Fibres.paperHelpers8' does not depend on any axioms
+Hypercube.Fibres.paperInitial12 : ℕ → ℕ
+'Hypercube.Fibres.paperInitial12' does not depend on any axioms
+Hypercube.Fibres.paperOrdinary12 : ∀ (a : Hypercube.Fibres.Cube 12),
+  Hypercube.Fibres.Derives 12 (Hypercube.Fibres.paperInitial12 ∘ Hypercube.Fibres.addressCode) (fun x => False) a 4
+'Hypercube.Fibres.paperOrdinary12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Fibres.paperPunctured12 : ∀ (a : Hypercube.Fibres.Cube 12),
+  Hypercube.Fibres.Derives 12
+    (Hypercube.Fibres.puncture (Hypercube.Fibres.paperInitial12 ∘ Hypercube.Fibres.addressCode)
+      ((Hypercube.Fibres.addressEquiv 12) ⟨785, ⋯⟩))
+    (fun b => Hypercube.Fibres.paperHelpers12 (Hypercube.Fibres.addressCode b) = true) a 4
+'Hypercube.Fibres.paperPunctured12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Fibres.paperPunctured8 : ∀ (a : Hypercube.Fibres.Cube 8),
+  Hypercube.Fibres.Derives 8
+    (Hypercube.Fibres.puncture (Hypercube.Fibres.initial8 ∘ Hypercube.Fibres.addressCode)
+      ((Hypercube.Fibres.addressEquiv 8) ⟨229, ⋯⟩))
+    (fun b => Hypercube.Fibres.paperHelpers8 (Hypercube.Fibres.addressCode b) = true) a 4
+'Hypercube.Fibres.paperPunctured8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Fibres.paperRoot12_one : Hypercube.Fibres.paperInitial12 785 = 1
+'Hypercube.Fibres.paperRoot12_one' does not depend on any axioms
+Hypercube.OddSections.Chart : (k t : ℕ) →
+  Hypercube.Alignment.Cube k →
+    Hypercube.Alignment.Cube (k + t) →
+      (Hypercube.Alignment.Cube k → Prop) → (Fin 4 → Hypercube.Alignment.Cube (k + t)) → Type
+'Hypercube.OddSections.Chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.OddSections.ExteriorHasSections : {n : ℕ} → Hypercube.MarkedFamily.Family n → Hypercube.Fibres.Cube n → Prop
+'Hypercube.OddSections.ExteriorHasSections' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.OddSections.HasSections : {t : ℕ} → (ℕ → Set (Hypercube.Fibres.Cube t)) → Prop
+'Hypercube.OddSections.HasSections' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.OddSections.Row : ℕ → Type
+'Hypercube.OddSections.Row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.OddSections.aligned_chart : ∀ {k t : ℕ} (h4 : 4 ≤ k) (h12 : k ≤ 12),
+  k = 4 ∨ 12 ≤ k + t →
+    ∀ (root center : Hypercube.Alignment.Cube k) (b : Hypercube.Alignment.Cube (k + t))
+      (helper : Hypercube.Alignment.Cube k → Prop) (marks : Fin 4 → Hypercube.Alignment.Cube (k + t)),
+      (∀ (j : Fin 4) (i : Fin (k + t)), ↑i < 4 → marks j i = decide (↑j = ↑i)) →
+        (∀ (j : Fin 4) (i : Fin (k + t)), 12 ≤ k + t → k + t - 8 ≤ ↑i → marks j i = false) →
+          (∀ (i : Fin (k + t)), 12 ≤ k + t → k + t - 8 ≤ ↑i → b i = false) →
+            ∀ (axis : Fin k → Fin k),
+              Function.Injective axis →
+                ∀ (perm : Equiv.Perm (Fin 4)),
+                  (∀ (a : Hypercube.Alignment.Cube k),
+                      helper a → ∃ j, ∀ (i : Fin k), (a i ^^ root i) = decide (↑j = ↑(axis i))) →
+                    (∀ (i : Fin k),
+                        (center i ^^ root i) = if h : ↑(axis i) < 4 then b ⟨↑(perm ⟨↑(axis i), h⟩), ⋯⟩ else false) →
+                      Nonempty (Hypercube.OddSections.Chart k t center b helper marks)
+'Hypercube.OddSections.aligned_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.OddSections.assemble : ∀ {k t : ℕ} (R : Hypercube.OddSections.Row k),
+  k ≤ 12 →
+    ∀ (c : Hypercube.Fibres.Cube k) (M : Hypercube.MarkedFamily.Family (k + t)) (b : Hypercube.Fibres.Cube (k + t))
+      (C : Hypercube.OddSections.Chart k t c b R.helper M.helper) (S : ℕ → Set (Hypercube.Fibres.Cube t)),
+      S 0 = ∅ →
+        S 1 = {Hypercube.Alignment.zero t} →
+          Hypercube.OddSections.HasSections S →
+            ∑ a, (S (R.initial a)).ncard ≤ Hypercube.Budget.target (k + t) →
+              Even (k + t) →
+                (∀ (a : Hypercube.Fibres.Cube k),
+                    ∀ x ∈ S (R.initial a),
+                      Hypercube.Time.dist a c + Hypercube.Time.dist x (Hypercube.Alignment.zero t) ≤ 8) →
+                  (∀ p ∈ M.paid,
+                      Hypercube.Time.dist (Fin.append p.1 p.2) (Fin.append (Hypercube.Alignment.zero 3) b) ≤ 8) →
+                    Hypercube.OddSections.ExteriorHasSections M b →
+                      ∃ A,
+                        A.ncard =
+                            OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.m
+                              (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube
+                                (3 + (k + t)))
+                              4 ∧
+                          (∀ v ∈ A, Hypercube.Time.dist v (Fin.append (Hypercube.Alignment.zero 3) b) ≤ 8) ∧
+                            ∀ (v : Hypercube.Time.Vertex (3 + (k + t))),
+                              Hypercube.Time.dist v (Fin.append (Hypercube.Alignment.zero 3) b) ≤ 3 →
+                                v ∈
+                                  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+                                    (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube
+                                      (3 + (k + t)))
+                                    4 A Hypercube.OddSections.deadline
+'Hypercube.OddSections.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.OddSections.bounded_odd : ∀ (d : ℕ),
+  17 ≤ d →
+    d % 2 = 1 →
+      ∃ o A,
+        A.ncard =
+            OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.m
+              (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 ∧
+          (∀ v ∈ A, Hypercube.Time.dist v o ≤ 8) ∧
+            ∀ (v : Hypercube.Time.Vertex d),
+              Hypercube.Time.dist v o ≤ 3 →
+                v ∈
+                  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+                    (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 A
+                    Hypercube.OddSections.deadline
+'Hypercube.OddSections.bounded_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.OddSections.bounded_odd_with : (∀ (n q : ℕ),
+    4 ≤ n → Even n → q = 2 ∨ q = 3 → Nonempty (Hypercube.ExteriorSections.Family n q)) →
+  ∀ (d : ℕ),
+    17 ≤ d →
+      d % 2 = 1 →
+        ∃ o A,
+          A.ncard =
+              OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.m
+                (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 ∧
+            (∀ v ∈ A, Hypercube.Time.dist v o ≤ 8) ∧
+              ∀ (v : Hypercube.Time.Vertex d),
+                Hypercube.Time.dist v o ≤ 3 →
+                  v ∈
+                    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+                      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 A
+                      Hypercube.OddSections.deadline
+'Hypercube.OddSections.bounded_odd_with' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.OddSections.dist_change : ∀ {d : ℕ} (p : Equiv.Perm (Fin d)) (b x y : Hypercube.Alignment.Cube d),
+  Hypercube.Time.dist ((Hypercube.Alignment.change p b) x) ((Hypercube.Alignment.change p b) y) =
+    Hypercube.Time.dist x y
+'Hypercube.OddSections.dist_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.OddSections.eventually_by_card : ∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V} {r : ℕ} {S : Set V}
+  {v : V},
+  v ∈ Hypercube.Eventually G r S →
+    v ∈ OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter G r S (Fintype.card V)
+'Hypercube.OddSections.eventually_by_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.OddSections.face_by : ∀ {k t L : ℕ} {V : Type u_1} [Fintype V] {G : SimpleGraph V} {A : Set V}
+  (R : Hypercube.OddSections.Row k),
+  k ≤ 12 →
+    ∀ (F : Hypercube.Fibres.Frame k t G) (S : ℕ → Set (Hypercube.Fibres.Cube t)),
+      Hypercube.OddSections.HasSections S →
+        ∀ (site : Hypercube.Fibres.Cube (3 + (k + t)) ↪ V),
+          (∀ {x y : Fin (3 + (k + t)) → Bool},
+              (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube (3 + (k + t))).Adj x y →
+                G.Adj (site x) (site y)) →
+            (∀ (a : Fin k → Bool) (x : Fin t → Bool),
+                site (Fin.append (Hypercube.Alignment.zero 3) (Fin.append a x)) = F.site (a, x)) →
+              (∀ (a : Hypercube.Fibres.Cube k), a ≠ R.root → ∀ x ∈ S (R.initial a), F.site (a, x) ∈ A) →
+                ∀ (projection : Fin 4 → Hypercube.Fibres.Cube t),
+                  (∀ (j : Fin 4), Hypercube.Time.dist (projection j) (Hypercube.Alignment.zero t) ≤ 8) →
+                    (∀ (a : Hypercube.Fibres.Cube k),
+                        R.helper a →
+                          ∃ j z,
+                            (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 3).Adj
+                                (Hypercube.Alignment.zero 3) z ∧
+                              site (Fin.append z (Fin.append a (projection j))) ∈ A) →
+                      ∀ (a : Hypercube.Fibres.Cube k) {x : Hypercube.Fibres.Cube t},
+                        Hypercube.Time.dist x (Hypercube.Alignment.zero t) ≤ L →
+                          F.site (a, x) ∈
+                            OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter G 4 A
+                              (Hypercube.OddSections.faceDeadline L)
+'Hypercube.OddSections.face_by' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.OddSections.face_section : ∀ {k t b : ℕ} {V : Type u_1} [Fintype V] {G : SimpleGraph V} {A : Set V}
+  (R : Hypercube.OddSections.Row k) (F : Hypercube.Fibres.Frame k t G) (S : ℕ → Set (Hypercube.Fibres.Cube b)),
+  S 0 = ∅ →
+    (∀ (i j : ℕ), i ≤ j → j < 4 → S i ⊆ S j) →
+      (∀ j ≤ 4,
+          OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+            (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube b) j (S j)) →
+        ∀ (site : Hypercube.Fibres.Cube (3 + (k + t)) ↪ V),
+          (∀ {x y : Fin (3 + (k + t)) → Bool},
+              (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube (3 + (k + t))).Adj x y →
+                G.Adj (site x) (site y)) →
+            (∀ (a : Fin k → Bool) (x : Fin t → Bool),
+                site (Fin.append (Hypercube.Alignment.zero 3) (Fin.append a x)) = F.site (a, x)) →
+              ∀ (sectionMap : Hypercube.Fibres.Cube b ↪ Hypercube.Fibres.Cube t),
+                (∀ {x y : Fin b → Bool},
+                    (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube b).Adj x y →
+                      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube t).Adj
+                        (sectionMap x) (sectionMap y)) →
+                  (∀ (a : Hypercube.Fibres.Cube k), a ≠ R.root → ∀ x ∈ S (R.initial a), F.site (a, sectionMap x) ∈ A) →
+                    (∀ (a : Hypercube.Fibres.Cube k),
+                        R.helper a →
+                          ∃ z x,
+                            (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 3).Adj
+                                (Hypercube.Alignment.zero 3) z ∧
+                              site (Fin.append z (Fin.append a (sectionMap x))) ∈ A) →
+                      ∀ (a : Hypercube.Fibres.Cube k) (x : Hypercube.Fibres.Cube b),
+                        F.site (a, sectionMap x) ∈
+                          OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter G 4 A
+                            (2 ^ (3 + (k + b)))
+'Hypercube.OddSections.face_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.OddSections.map_infectIter : ∀ {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {G : SimpleGraph V}
+  {H : SimpleGraph W} {r : ℕ} {S : Set V} {T : Set W} (f : V ↪ W),
+  (∀ {x y : V}, G.Adj x y → H.Adj (f x) (f y)) →
+    (∀ x ∈ S, f x ∈ T) →
+      ∀ {n : ℕ} {v : V},
+        v ∈ OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter G r S n →
+          f v ∈ OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter H r T n
+'Hypercube.OddSections.map_infectIter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.OddSections.puncture_zero : ∀ {k t : ℕ} {V : Type u_1} [Fintype V] {G : SimpleGraph V}
+  (R : Hypercube.OddSections.Row k) (F : Hypercube.Fibres.Frame k t G) (S : ℕ → Set (Hypercube.Fibres.Cube t)),
+  S 0 = ∅ →
+    S 1 = {Hypercube.Alignment.zero t} →
+      Hypercube.Fibres.layout F S (Hypercube.Fibres.puncture R.initial R.root) =
+        Hypercube.Fibres.layout F S R.initial \ {F.site (R.root, Hypercube.Alignment.zero t)}
+'Hypercube.OddSections.puncture_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.RankTime.D : ℕ → ℕ → ℕ
+'Hypercube.RankTime.D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.RankTime.Params : ℕ → ℕ → Type
+'Hypercube.RankTime.Params' depends on axioms: [propext, Quot.sound]
+Hypercube.RankTime.Vertex : ℕ → Type
+'Hypercube.RankTime.Vertex' does not depend on any axioms
+Hypercube.RankTime.antipodalOperator : (d r : ℕ) → Hypercube.RankTime.Params d r →ₗ[ℚ] Hypercube.RankTime.Params d r
+'Hypercube.RankTime.antipodalOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.coeffP : {d r : ℕ} → Hypercube.RankTime.Params d r → Finset (Fin d) → Polynomial ℚ
+'Hypercube.RankTime.coeffP' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.cone_antipode_le_completion : ∀ {d r : ℕ} {A : Set (Hypercube.RankTime.Vertex d)}
+  {a : Hypercube.RankTime.Vertex d} {n : ℕ},
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A →
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+          (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A n =
+        Set.univ →
+      ∀ {nonzero : Hypercube.RankTime.Vertex d → Prop},
+        (∀ y ∈ A, nonzero y → y = a) →
+          (∀ (y : Fin d → Bool) (S : Set (Hypercube.RankTime.Vertex d)),
+              (∀ z ∈ S, ¬nonzero z) →
+                r ≤
+                    ((OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d).neighborSet y ∩
+                        S).ncard →
+                  ¬nonzero y) →
+            (nonzero fun i => !a i) → d ≤ n
+'Hypercube.RankTime.cone_antipode_le_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.cone_distance_le_firstRound : ∀ {d r : ℕ} {A : Set (Hypercube.RankTime.Vertex d)}
+  (hA :
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A)
+  {a x : Hypercube.RankTime.Vertex d} {nonzero : Hypercube.RankTime.Vertex d → Prop},
+  (∀ y ∈ A, nonzero y → y = a) →
+    (∀ (y : Fin d → Bool) (S : Set (Hypercube.RankTime.Vertex d)),
+        (∀ z ∈ S, ¬nonzero z) →
+          r ≤
+              ((OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d).neighborSet y ∩
+                  S).ncard →
+            ¬nonzero y) →
+      nonzero x → Hypercube.Time.dist a x ≤ Hypercube.RankTime.firstRound hA x
+'Hypercube.RankTime.cone_distance_le_firstRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.cone_distance_of_parents : ∀ {d r : ℕ} {A : Set (Hypercube.RankTime.Vertex d)}
+  (hA :
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A)
+  {a x : Hypercube.RankTime.Vertex d} {nonzero : Hypercube.RankTime.Vertex d → Prop}
+  {parent : Hypercube.RankTime.Vertex d → Hypercube.RankTime.Vertex d → Prop},
+  (∀ y ∈ A, nonzero y → y = a) →
+    (∀ y ∉ A,
+        nonzero y →
+          ∃ z,
+            nonzero z ∧
+              parent z y ∧
+                (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d).Adj z y ∧
+                  Hypercube.RankTime.firstRound hA z < Hypercube.RankTime.firstRound hA y) →
+      nonzero x → Hypercube.Time.dist a x ≤ Hypercube.RankTime.firstRound hA x
+'Hypercube.RankTime.cone_distance_of_parents' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.cone_walk : ∀ {d r : ℕ} {A : Set (Hypercube.RankTime.Vertex d)}
+  (hA :
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A)
+  {a x : Hypercube.RankTime.Vertex d} {nonzero : Hypercube.RankTime.Vertex d → Prop}
+  {parent : Hypercube.RankTime.Vertex d → Hypercube.RankTime.Vertex d → Prop},
+  (∀ y ∈ A, nonzero y → y = a) →
+    (∀ y ∉ A,
+        nonzero y →
+          ∃ z,
+            nonzero z ∧
+              parent z y ∧
+                (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d).Adj z y ∧
+                  Hypercube.RankTime.firstRound hA z < Hypercube.RankTime.firstRound hA y) →
+      nonzero x →
+        ∃ w,
+          List.IsChain (fun u v => parent u v ∧ Hypercube.RankTime.firstRound hA u < Hypercube.RankTime.firstRound hA v)
+              w.support ∧
+            w.length ≤ Hypercube.RankTime.firstRound hA x
+'Hypercube.RankTime.cone_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.factor : {d : ℕ} → Finset (Fin d) → Polynomial ℚ
+'Hypercube.RankTime.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.fieldP : {d r : ℕ} → Hypercube.RankTime.Params d r → Finset (Fin d) → Polynomial ℚ
+'Hypercube.RankTime.fieldP' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.fieldP_antipodalOperator : ∀ {d r : ℕ} (c : Hypercube.RankTime.Params d r)
+  (x : Hypercube.RankTime.Vertex d),
+  Hypercube.RankTime.fieldP ((Hypercube.RankTime.antipodalOperator d r) c)
+      (Hypercube.RankTime.support (fun x => false) x) =
+    Hypercube.RankTime.fieldP c (Hypercube.RankTime.support (fun x => false) fun i => !x i)
+'Hypercube.RankTime.fieldP_antipodalOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.fieldP_antipodalOperator_compl : ∀ {d r : ℕ} (c : Hypercube.RankTime.Params d r)
+  (q : Finset (Fin d)),
+  Hypercube.RankTime.fieldP ((Hypercube.RankTime.antipodalOperator d r) c) q = Hypercube.RankTime.fieldP c qᶜ
+'Hypercube.RankTime.fieldP_antipodalOperator_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.field_low : ∀ {d r : ℕ} (c : Hypercube.RankTime.Params d r) (s : Finset (Fin d)),
+  Hypercube.RankTime.fieldP c s ∈ Polynomial.degreeLT ℚ r
+'Hypercube.RankTime.field_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.RankTime.finrank_params : ∀ (d r : ℕ),
+  Module.finrank ℚ (Hypercube.RankTime.Params d r) = Hypercube.RankTime.D d r
+'Hypercube.RankTime.finrank_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.firstRound : {d r : ℕ} →
+  {A : Set (Hypercube.RankTime.Vertex d)} →
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+        (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A →
+      Hypercube.RankTime.Vertex d → ℕ
+'Hypercube.RankTime.firstRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.firstRound_le : ∀ {d r : ℕ} {A : Set (Hypercube.RankTime.Vertex d)}
+  (hA :
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A)
+  {x : Hypercube.RankTime.Vertex d} {n : ℕ},
+  x ∈
+      OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+        (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A n →
+    Hypercube.RankTime.firstRound hA x ≤ n
+'Hypercube.RankTime.firstRound_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.firstRound_mem : ∀ {d r : ℕ} {A : Set (Hypercube.RankTime.Vertex d)}
+  (hA :
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A)
+  (x : Hypercube.RankTime.Vertex d),
+  x ∈
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A
+      (Hypercube.RankTime.firstRound hA x)
+'Hypercube.RankTime.firstRound_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.hammingDist_le_length : ∀ {d : ℕ} {x y : Hypercube.RankTime.Vertex d}
+  (w : (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d).Walk x y),
+  hammingDist x y ≤ w.length
+'Hypercube.RankTime.hammingDist_le_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.localized_field_antipode_le_completion : ∀ {d r : ℕ} {A : Set (Hypercube.RankTime.Vertex d)}
+  {a o : Hypercube.RankTime.Vertex d} {n : ℕ},
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A →
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+          (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A n =
+        Set.univ →
+      ∀ {c : Hypercube.RankTime.Params d r},
+        (∀ y ∈ A, y ≠ a → Hypercube.RankTime.fieldP c (Hypercube.RankTime.support o y) = 0) →
+          Hypercube.RankTime.fieldP c (Hypercube.RankTime.support o fun i => !a i) ≠ 0 → d ≤ n
+'Hypercube.RankTime.localized_field_antipode_le_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.propagate : ∀ {d r : ℕ} (o : Hypercube.RankTime.Vertex d) (c : Hypercube.RankTime.Params d r)
+  {x : Hypercube.RankTime.Vertex d} {A : Set (Hypercube.RankTime.Vertex d)},
+  (∀ y ∈ A, Hypercube.RankTime.fieldP c (Hypercube.RankTime.support o y) = 0) →
+    r ≤ ((OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d).neighborSet x ∩ A).ncard →
+      Hypercube.RankTime.fieldP c (Hypercube.RankTime.support o x) = 0
+'Hypercube.RankTime.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.rank_propagation : ∀ {d r : ℕ},
+  1 ≤ r →
+    r ≤ d →
+      ∀ {A : Set (Hypercube.RankTime.Vertex d)}
+        (hA :
+          OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+            (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A),
+        r * (A.ncard - 1) < Hypercube.RankTime.D d r →
+          ∀ {a : Hypercube.RankTime.Vertex d},
+            a ∈ A →
+              ∃ x w,
+                d - r + 1 ≤ Hypercube.Time.dist a x ∧
+                  w.IsPath ∧
+                    List.IsChain (fun u v => Hypercube.RankTime.firstRound hA u < Hypercube.RankTime.firstRound hA v)
+                        w.support ∧
+                      Hypercube.Time.dist a x ≤ w.length ∧ w.length ≤ Hypercube.RankTime.firstRound hA x
+'Hypercube.RankTime.rank_propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.rank_round_lower : ∀ {d r : ℕ},
+  1 ≤ r →
+    r ≤ d →
+      ∀ {A : Set (Hypercube.RankTime.Vertex d)} {n : ℕ},
+        OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+              (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A n =
+            Set.univ →
+          r * (A.ncard - 1) < Hypercube.RankTime.D d r → d - r + 1 ≤ n
+'Hypercube.RankTime.rank_round_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.sample : {d : ℕ} →
+  (r : ℕ) →
+    Hypercube.RankTime.Vertex d →
+      (A : Set (Hypercube.RankTime.Vertex d)) → Hypercube.RankTime.Params d r →ₗ[ℚ] ↑A → Fin r → ℚ
+'Hypercube.RankTime.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.sample_injective : ∀ {d r : ℕ} (o : Hypercube.RankTime.Vertex d)
+  {A : Set (Hypercube.RankTime.Vertex d)},
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A →
+    Function.Injective ⇑(Hypercube.RankTime.sample r o A)
+'Hypercube.RankTime.sample_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.support : {d : ℕ} → Hypercube.RankTime.Vertex d → Hypercube.RankTime.Vertex d → Finset (Fin d)
+'Hypercube.RankTime.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.t_lower : ∀ {d : ℕ}, 6 ≤ d → ↑(d - 3) ≤ Hypercube.Time.t d
+'Hypercube.RankTime.t_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.term : {d r : ℕ} → Hypercube.RankTime.Params d r → Finset (Fin d) → Polynomial ℚ
+'Hypercube.RankTime.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.time_lower_of_minimum : ∀ {d : ℕ},
+  6 ≤ d →
+    ∀ {A : Set (Hypercube.RankTime.Vertex d)},
+      A.ncard =
+          OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.m
+            (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 →
+        ↑(d - 3) ≤ Hypercube.Time.time A
+'Hypercube.RankTime.time_lower_of_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.RankTime.trace_antipodalOperator : ∀ (d r : ℕ),
+  (LinearMap.trace ℚ (Hypercube.RankTime.Params d r)) (Hypercube.RankTime.antipodalOperator d r) =
+    ∑ s, (r - s.card) • (-1) ^ s.card
+'Hypercube.RankTime.trace_antipodalOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.RankTime.trace_antipodalOperator_eleven : (LinearMap.trace ℚ (Hypercube.RankTime.Params 11 4))
+    (Hypercube.RankTime.antipodalOperator 11 4) =
+  -84
+'Hypercube.RankTime.trace_antipodalOperator_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.RankTime.trace_antipodalOperator_six : (LinearMap.trace ℚ (Hypercube.RankTime.Params 6 4))
+    (Hypercube.RankTime.antipodalOperator 6 4) =
+  -4
+'Hypercube.RankTime.trace_antipodalOperator_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.RankTime.trace_antipodal_by_size : ∀ (d r : ℕ),
+  (LinearMap.trace ℚ (Hypercube.RankTime.Params d r)) (Hypercube.RankTime.antipodalOperator d r) =
+    ∑ k ∈ Finset.range (d + 1), d.choose k • (r - k) • (-1) ^ k
+'Hypercube.RankTime.trace_antipodal_by_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.trace_antipodal_closed_form : ∀ {d r : ℕ},
+  1 ≤ r →
+    r < d →
+      (LinearMap.trace ℚ (Hypercube.RankTime.Params d r)) (Hypercube.RankTime.antipodalOperator d r) =
+        (-1) ^ (r - 1) * ↑((d - 2).choose (r - 1))
+'Hypercube.RankTime.trace_antipodal_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.RankTime.trace_antipodal_ne_zero : ∀ {d r : ℕ},
+  1 ≤ r → r < d → (LinearMap.trace ℚ (Hypercube.RankTime.Params d r)) (Hypercube.RankTime.antipodalOperator d r) ≠ 0
+'Hypercube.RankTime.trace_antipodal_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.BallDeadline : (d : ℕ) → ℕ → Hypercube.Time.Vertex d → Prop
+'Hypercube.Time.BallDeadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.SixDeadlineFiveExcluded : Prop
+'Hypercube.Time.SixDeadlineFiveExcluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.SixIndependentWordDeadlineExcluded : Prop
+'Hypercube.Time.SixIndependentWordDeadlineExcluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.Vertex : ℕ → Type
+'Hypercube.Time.Vertex' does not depend on any axioms
+Hypercube.Time.additiveConstant : ℕ
+'Hypercube.Time.additiveConstant' depends on axioms: [propext]
+@Hypercube.Time.cube_full_by_card : ∀ {d r : ℕ} {A : Set (Hypercube.Time.Vertex d)},
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A →
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+        (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A (2 ^ d) =
+      Set.univ
+'Hypercube.Time.cube_full_by_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.deadline_of_le_ten : ∀ {d : ℕ},
+  d ≤ 10 → ∀ (o : Hypercube.Time.Vertex d), Hypercube.Time.BallDeadline d (2 ^ 10) o
+'Hypercube.Time.deadline_of_le_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.dist : {d : ℕ} → Hypercube.Time.Vertex d → Hypercube.Time.Vertex d → ℕ
+'Hypercube.Time.dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.dist_translateCenters : ∀ {d : ℕ} (a b x y : Hypercube.Time.Vertex d),
+  Hypercube.Time.dist ((Hypercube.Time.translateCenters a b) x) ((Hypercube.Time.translateCenters a b) y) =
+    Hypercube.Time.dist x y
+'Hypercube.Time.dist_translateCenters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.elevenJournalCenter : Hypercube.Time.Vertex 11
+'Hypercube.Time.elevenJournalCenter' depends on axioms: [propext]
+Hypercube.Time.elevenJournalSeeds : List (Hypercube.Time.SmallCertificate.Word 11)
+'Hypercube.Time.elevenJournalSeeds' depends on axioms: [propext]
+Hypercube.Time.elevenWitness : Hypercube.Time.Vertex 11 → Set (Hypercube.Time.Vertex 11)
+'Hypercube.Time.elevenWitness' depends on axioms: [propext, Quot.sound]
+Hypercube.Time.eleven_journal_radius_lower : ∀ (o : Hypercube.Time.Vertex 11),
+  ∃ x ∈ Hypercube.Time.elevenWitness Hypercube.Time.elevenJournalCenter, 7 ≤ Hypercube.Time.dist x o
+'Hypercube.Time.eleven_journal_radius_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.eleven_tR_le : ∀ (o : Hypercube.Time.Vertex 11) {R : ℕ}, 7 ≤ R → Hypercube.Time.tR 11 R o ≤ 77
+'Hypercube.Time.eleven_tR_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.eleven_tR_lower : ∀ (R : ℕ) (o : Hypercube.Time.Vertex 11), 11 ≤ Hypercube.Time.tR 11 R o
+'Hypercube.Time.eleven_tR_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.eleven_t_lower : 11 ≤ Hypercube.Time.t 11
+'Hypercube.Time.eleven_t_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.eleven_time_bounds : ∀ (o : Hypercube.Time.Vertex 11),
+  11 ≤ Hypercube.Time.t 11 ∧ Hypercube.Time.t 11 ≤ Hypercube.Time.tR 11 8 o ∧ Hypercube.Time.tR 11 8 o ≤ 77
+'Hypercube.Time.eleven_time_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.eleven_time_lower : ∀ {A : Set (Hypercube.Time.Vertex 11)}, A.ncard = 78 → 11 ≤ Hypercube.Time.time A
+'Hypercube.Time.eleven_time_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.eleven_witness_card : ∀ (o : Hypercube.Time.Vertex 11), (Hypercube.Time.elevenWitness o).ncard = 78
+'Hypercube.Time.eleven_witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.eleven_witness_eq_journal : Hypercube.Time.elevenWitness Hypercube.Time.elevenJournalCenter =
+  (fun x => Hypercube.bits 11 ↑x) '' ↑Hypercube.Time.elevenJournalSeeds.toFinset
+'Hypercube.Time.eleven_witness_eq_journal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.eleven_witness_full : ∀ (o : Hypercube.Time.Vertex 11),
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 11) 4
+      (Hypercube.Time.elevenWitness o) 77 =
+    Set.univ
+'Hypercube.Time.eleven_witness_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.eleven_witness_minimum : ∀ (o : Hypercube.Time.Vertex 11),
+  (Hypercube.Time.elevenWitness o).ncard =
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.m
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 11) 4
+'Hypercube.Time.eleven_witness_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.eleven_witness_radius : ∀ (o x : Hypercube.Time.Vertex 11),
+  x ∈ Hypercube.Time.elevenWitness o → Hypercube.Time.dist x o ≤ 7
+'Hypercube.Time.eleven_witness_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.eleven_witness_time : ∀ (o : Hypercube.Time.Vertex 11),
+  Hypercube.Time.time (Hypercube.Time.elevenWitness o) = 77
+'Hypercube.Time.eleven_witness_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.exists_radius_eight_center : ∀ {d : ℕ},
+  d ≤ 10 →
+    ∀ (A : Set (Hypercube.Time.Vertex d)),
+      A.ncard =
+          OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.m
+            (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 →
+        ∃ c, ∀ x ∈ A, Hypercube.Time.dist x c ≤ 8
+'Hypercube.Time.exists_radius_eight_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.fifteenWitness : Hypercube.Time.Vertex 15 → Set (Hypercube.Time.Vertex 15)
+'Hypercube.Time.fifteenWitness' depends on axioms: [propext]
+Hypercube.Time.fifteen_tR_le : ∀ (o : Hypercube.Time.Vertex 15) {R : ℕ}, 8 ≤ R → Hypercube.Time.tR 15 R o ≤ 141
+'Hypercube.Time.fifteen_tR_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.fifteen_witness_card : ∀ (o : Hypercube.Time.Vertex 15), (Hypercube.Time.fifteenWitness o).ncard = 179
+'Hypercube.Time.fifteen_witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.fifteen_witness_full : ∀ (o : Hypercube.Time.Vertex 15),
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 15) 4
+      (Hypercube.Time.fifteenWitness o) 141 =
+    Set.univ
+'Hypercube.Time.fifteen_witness_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.fifteen_witness_minimum : ∀ (o : Hypercube.Time.Vertex 15),
+  (Hypercube.Time.fifteenWitness o).ncard =
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.m
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 15) 4
+'Hypercube.Time.fifteen_witness_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.fifteen_witness_radius : ∀ (o x : Hypercube.Time.Vertex 15),
+  x ∈ Hypercube.Time.fifteenWitness o → Hypercube.Time.dist x o ≤ 8
+'Hypercube.Time.fifteen_witness_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.fifteen_witness_time : ∀ (o : Hypercube.Time.Vertex 15),
+  Hypercube.Time.time (Hypercube.Time.fifteenWitness o) = 141
+'Hypercube.Time.fifteen_witness_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.full_after_ball_three : ∀ {d K : ℕ} {A : Set (Hypercube.Time.Vertex d)} {o : Hypercube.Time.Vertex d},
+  (∀ (x : Hypercube.Time.Vertex d),
+      Hypercube.Time.dist x o ≤ 3 →
+        x ∈
+          OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+            (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 A K) →
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+        (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 A (K + (d - 3)) =
+      Set.univ
+'Hypercube.Time.full_after_ball_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.full_by_card : ∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V} {r : ℕ} {A : Set V},
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates G r A →
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter G r A (Fintype.card V) = Set.univ
+'Hypercube.Time.full_by_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.full_of_stationary : ∀ {V : Type u_1} [Fintype V] {G : SimpleGraph V} {r : ℕ} {A : Set V},
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates G r A →
+    ∀ {n : ℕ},
+      OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter G r A (n + 1) =
+          OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter G r A n →
+        OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter G r A n = Set.univ
+'Hypercube.Time.full_of_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.grow_ball : ∀ {d k n : ℕ} {o : Hypercube.Time.Vertex d} {A : Set (Hypercube.Time.Vertex d)},
+  3 ≤ k →
+    (∀ (x : Hypercube.Time.Vertex d),
+        Hypercube.Time.dist x o ≤ k →
+          x ∈
+            OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+              (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 A n) →
+      ∀ (x : Hypercube.Time.Vertex d),
+        Hypercube.Time.dist x o ≤ k + 1 →
+          x ∈
+            OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+              (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 A (n + 1)
+'Hypercube.Time.grow_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.infectIter_translateCenters : ∀ {d : ℕ} (a b : Hypercube.Time.Vertex d) (r : ℕ)
+  (A : Set (Hypercube.Time.Vertex d)) (n : ℕ),
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r
+      (⇑(Hypercube.Time.translateCenters a b) ⁻¹' A) n =
+    ⇑(Hypercube.Time.translateCenters a b) ⁻¹'
+      OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+        (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A n
+'Hypercube.Time.infectIter_translateCenters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.localization_time : ∃ C,
+  ∀ (d : ℕ),
+    6 ≤ d →
+      ∀ (o : Hypercube.Time.Vertex d),
+        ↑(d - 3) ≤ Hypercube.Time.t d ∧
+          Hypercube.Time.t d ≤ Hypercube.Time.tR d 8 o ∧ Hypercube.Time.tR d 8 o ≤ ↑(d + C)
+'Hypercube.Time.localization_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.localization_time_explicit : ∀ (d : ℕ),
+  6 ≤ d →
+    ∀ (o : Hypercube.Time.Vertex d),
+      ↑(d - 3) ≤ Hypercube.Time.t d ∧
+        Hypercube.Time.t d ≤ Hypercube.Time.tR d 8 o ∧ Hypercube.Time.tR d 8 o ≤ ↑(d + Hypercube.Time.additiveConstant)
+'Hypercube.Time.localization_time_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.nineWitness : Hypercube.Time.Vertex 9 → Set (Hypercube.Time.Vertex 9)
+'Hypercube.Time.nineWitness' depends on axioms: [propext]
+Hypercube.Time.nine_tR_le : ∀ (o : Hypercube.Time.Vertex 9) {R : ℕ}, 6 ≤ R → Hypercube.Time.tR 9 R o ≤ 40
+'Hypercube.Time.nine_tR_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.nine_witness_card : ∀ (o : Hypercube.Time.Vertex 9), (Hypercube.Time.nineWitness o).ncard = 47
+'Hypercube.Time.nine_witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.nine_witness_full : ∀ (o : Hypercube.Time.Vertex 9),
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 9) 4
+      (Hypercube.Time.nineWitness o) 40 =
+    Set.univ
+'Hypercube.Time.nine_witness_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.nine_witness_minimum : ∀ (o : Hypercube.Time.Vertex 9),
+  (Hypercube.Time.nineWitness o).ncard =
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.m
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 9) 4
+'Hypercube.Time.nine_witness_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.nine_witness_radius : ∀ (o x : Hypercube.Time.Vertex 9),
+  x ∈ Hypercube.Time.nineWitness o → Hypercube.Time.dist x o ≤ 6
+'Hypercube.Time.nine_witness_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.nine_witness_time : ∀ (o : Hypercube.Time.Vertex 9),
+  Hypercube.Time.time (Hypercube.Time.nineWitness o) = 40
+'Hypercube.Time.nine_witness_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.sandwich_of_deadline : ∀ {d K : ℕ},
+  6 ≤ d →
+    ∀ {o : Hypercube.Time.Vertex d},
+      Hypercube.Time.BallDeadline d K o →
+        ↑(d - 3) ≤ Hypercube.Time.t d ∧
+          Hypercube.Time.t d ≤ Hypercube.Time.tR d 8 o ∧ Hypercube.Time.tR d 8 o ≤ ↑(K + (d - 3))
+'Hypercube.Time.sandwich_of_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.sevenWitness : Hypercube.Time.Vertex 7 → Set (Hypercube.Time.Vertex 7)
+'Hypercube.Time.sevenWitness' depends on axioms: [propext]
+Hypercube.Time.seven_tR_le : ∀ (o : Hypercube.Time.Vertex 7) {R : ℕ}, 5 ≤ R → Hypercube.Time.tR 7 R o ≤ 23
+'Hypercube.Time.seven_tR_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.seven_witness_card : ∀ (o : Hypercube.Time.Vertex 7), (Hypercube.Time.sevenWitness o).ncard = 26
+'Hypercube.Time.seven_witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.seven_witness_full : ∀ (o : Hypercube.Time.Vertex 7),
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 7) 4
+      (Hypercube.Time.sevenWitness o) 23 =
+    Set.univ
+'Hypercube.Time.seven_witness_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.seven_witness_minimum : ∀ (o : Hypercube.Time.Vertex 7),
+  (Hypercube.Time.sevenWitness o).ncard =
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.m
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 7) 4
+'Hypercube.Time.seven_witness_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.seven_witness_radius : ∀ (o x : Hypercube.Time.Vertex 7),
+  x ∈ Hypercube.Time.sevenWitness o → Hypercube.Time.dist x o ≤ 5
+'Hypercube.Time.seven_witness_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.seven_witness_time : ∀ (o : Hypercube.Time.Vertex 7),
+  Hypercube.Time.time (Hypercube.Time.sevenWitness o) = 23
+'Hypercube.Time.seven_witness_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.sixWitness : Hypercube.Time.Vertex 6 → Set (Hypercube.Time.Vertex 6)
+'Hypercube.Time.sixWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_deadline_five_excluded : Hypercube.Time.SixDeadlineFiveExcluded
+'Hypercube.Time.six_deadline_five_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_deadline_iff_independent_word : Hypercube.Time.SixDeadlineFiveExcluded ↔
+  Hypercube.Time.SixIndependentWordDeadlineExcluded
+'Hypercube.Time.six_deadline_iff_independent_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_minimum : OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.m
+    (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 6) 4 =
+  18
+'Hypercube.Time.six_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.six_percolating_eighteen_independent : ∀ {A : Set (Hypercube.Time.Vertex 6)},
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 6) 4 A →
+    A.ncard = 18 →
+      ∀ x ∈ A, ∀ y ∈ A, ¬(OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 6).Adj x y
+'Hypercube.Time.six_percolating_eighteen_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_radius_classification : ∀ (o : Hypercube.Time.Vertex 6) (R : ℕ),
+  Hypercube.Time.tR 6 R o = if R ≤ 3 then ⊤ else 6
+'Hypercube.Time.six_radius_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.six_radius_three_seed_lower : ∀ {A : Set (Hypercube.Time.Vertex 6)} {o : Hypercube.Time.Vertex 6},
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 6) 4 A →
+    (∀ x ∈ A, Hypercube.Time.dist x o ≤ 3) → 20 ≤ A.ncard
+'Hypercube.Time.six_radius_three_seed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_tR_eq_six : ∀ (o : Hypercube.Time.Vertex 6) {R : ℕ}, 4 ≤ R → Hypercube.Time.tR 6 R o = 6
+'Hypercube.Time.six_tR_eq_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_tR_eq_six_of_deadline : Hypercube.Time.SixDeadlineFiveExcluded →
+  ∀ (o : Hypercube.Time.Vertex 6) {R : ℕ}, 4 ≤ R → Hypercube.Time.tR 6 R o = 6
+'Hypercube.Time.six_tR_eq_six_of_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_tR_eq_top : ∀ (o : Hypercube.Time.Vertex 6) {R : ℕ}, R ≤ 3 → Hypercube.Time.tR 6 R o = ⊤
+'Hypercube.Time.six_tR_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_tR_le_six : ∀ (o : Hypercube.Time.Vertex 6) {R : ℕ}, 4 ≤ R → Hypercube.Time.tR 6 R o ≤ 6
+'Hypercube.Time.six_tR_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_t_eq_six : Hypercube.Time.t 6 = 6
+'Hypercube.Time.six_t_eq_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_t_eq_six_of_deadline : Hypercube.Time.SixDeadlineFiveExcluded → Hypercube.Time.t 6 = 6
+'Hypercube.Time.six_t_eq_six_of_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_t_le_six : Hypercube.Time.t 6 ≤ 6
+'Hypercube.Time.six_t_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_witness_full : ∀ (o : Hypercube.Time.Vertex 6),
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 6) 4
+      (Hypercube.Time.sixWitness o) 6 =
+    Set.univ
+'Hypercube.Time.six_witness_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_witness_minimum : ∀ (o : Hypercube.Time.Vertex 6),
+  (Hypercube.Time.sixWitness o).ncard =
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.m
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 6) 4
+'Hypercube.Time.six_witness_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_witness_not_full_five : ∀ (o : Hypercube.Time.Vertex 6),
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 6) 4
+      (Hypercube.Time.sixWitness o) 5 ≠
+    Set.univ
+'Hypercube.Time.six_witness_not_full_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_witness_radius : ∀ (o x : Hypercube.Time.Vertex 6),
+  x ∈ Hypercube.Time.sixWitness o → Hypercube.Time.dist x o ≤ 4
+'Hypercube.Time.six_witness_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_witness_radius_lower : ∀ (o centre : Hypercube.Time.Vertex 6),
+  ∃ x ∈ Hypercube.Time.sixWitness o, 4 ≤ Hypercube.Time.dist x centre
+'Hypercube.Time.six_witness_radius_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_witness_round_sizes : ∀ (o : Hypercube.Time.Vertex 6),
+  List.map
+      (fun n =>
+        (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+            (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 6) 4
+            (Hypercube.Time.sixWitness o) n).ncard)
+      (List.range 7) =
+    [18, 30, 36, 48, 57, 63, 64]
+'Hypercube.Time.six_witness_round_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.six_witness_time : ∀ (o : Hypercube.Time.Vertex 6), Hypercube.Time.time (Hypercube.Time.sixWitness o) = 6
+'Hypercube.Time.six_witness_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.t : ℕ → WithTop ℕ
+'Hypercube.Time.t' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.tR : (d : ℕ) → ℕ → Hypercube.Time.Vertex d → WithTop ℕ
+'Hypercube.Time.tR' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.tR_eight_eq_t_of_le_ten : ∀ {d : ℕ},
+  d ≤ 10 → ∀ (o : Hypercube.Time.Vertex d), Hypercube.Time.tR d 8 o = Hypercube.Time.t d
+'Hypercube.Time.tR_eight_eq_t_of_le_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.tR_le : ∀ {d R : ℕ} {o : Hypercube.Time.Vertex d} {A : Set (Hypercube.Time.Vertex d)},
+  A.ncard =
+      OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.m
+        (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 →
+    (∀ x ∈ A, Hypercube.Time.dist x o ≤ R) → Hypercube.Time.tR d R o ≤ Hypercube.Time.time A
+'Hypercube.Time.tR_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.tR_le_iff : ∀ {d R k : ℕ} {o : Hypercube.Time.Vertex d},
+  Hypercube.Time.tR d R o ≤ ↑k ↔
+    ∃ A,
+      A.ncard =
+          OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.m
+            (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 ∧
+        (∀ x ∈ A, Hypercube.Time.dist x o ≤ R) ∧
+          OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+              (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 A k =
+            Set.univ
+'Hypercube.Time.tR_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.t_le_cube_card : ∀ (d : ℕ), Hypercube.Time.t d ≤ ↑(2 ^ d)
+'Hypercube.Time.t_le_cube_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.t_le_tR : ∀ (d R : ℕ) (o : Hypercube.Time.Vertex d), Hypercube.Time.t d ≤ Hypercube.Time.tR d R o
+'Hypercube.Time.t_le_tR' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.thirteenWitness : Hypercube.Time.Vertex 13 → Set (Hypercube.Time.Vertex 13)
+'Hypercube.Time.thirteenWitness' depends on axioms: [propext]
+Hypercube.Time.thirteen_tR_le : ∀ (o : Hypercube.Time.Vertex 13) {R : ℕ}, 8 ≤ R → Hypercube.Time.tR 13 R o ≤ 187
+'Hypercube.Time.thirteen_tR_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.thirteen_witness_card : ∀ (o : Hypercube.Time.Vertex 13), (Hypercube.Time.thirteenWitness o).ncard = 122
+'Hypercube.Time.thirteen_witness_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.thirteen_witness_full : ∀ (o : Hypercube.Time.Vertex 13),
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 13) 4
+      (Hypercube.Time.thirteenWitness o) 187 =
+    Set.univ
+'Hypercube.Time.thirteen_witness_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.thirteen_witness_minimum : ∀ (o : Hypercube.Time.Vertex 13),
+  (Hypercube.Time.thirteenWitness o).ncard =
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.m
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube 13) 4
+'Hypercube.Time.thirteen_witness_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.thirteen_witness_radius : ∀ (o x : Hypercube.Time.Vertex 13),
+  x ∈ Hypercube.Time.thirteenWitness o → Hypercube.Time.dist x o ≤ 8
+'Hypercube.Time.thirteen_witness_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypercube.Time.thirteen_witness_time : ∀ (o : Hypercube.Time.Vertex 13),
+  Hypercube.Time.time (Hypercube.Time.thirteenWitness o) = 187
+'Hypercube.Time.thirteen_witness_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.time : {d : ℕ} → Set (Hypercube.Time.Vertex d) → WithTop ℕ
+'Hypercube.Time.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.time_le : ∀ {d n : ℕ} {A : Set (Hypercube.Time.Vertex d)},
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+        (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 A n =
+      Set.univ →
+    Hypercube.Time.time A ≤ ↑n
+'Hypercube.Time.time_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.time_le_iff : ∀ {d k : ℕ} {A : Set (Hypercube.Time.Vertex d)},
+  Hypercube.Time.time A ≤ ↑k ↔
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+        (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 A k =
+      Set.univ
+'Hypercube.Time.time_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.time_ne_top_iff : ∀ {d : ℕ} {A : Set (Hypercube.Time.Vertex d)},
+  Hypercube.Time.time A ≠ ⊤ ↔
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) 4 A
+'Hypercube.Time.time_ne_top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.time_translateCenters : ∀ {d : ℕ} (a b : Hypercube.Time.Vertex d) (A : Set (Hypercube.Time.Vertex d)),
+  Hypercube.Time.time (⇑(Hypercube.Time.translateCenters a b) ⁻¹' A) = Hypercube.Time.time A
+'Hypercube.Time.time_translateCenters' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.Time.translateCenters : {d : ℕ} →
+  Hypercube.Time.Vertex d → Hypercube.Time.Vertex d → Hypercube.Time.Vertex d ≃ Hypercube.Time.Vertex d
+'Hypercube.Time.translateCenters' depends on axioms: [propext, Quot.sound]
+@Hypercube.Time.translateCenters_center : ∀ {d : ℕ} (a b : Hypercube.Time.Vertex d),
+  (Hypercube.Time.translateCenters a b) a = b
+'Hypercube.Time.translateCenters_center' depends on axioms: [propext, Quot.sound]
+@Hypercube.Time.translateCenters_ncard : ∀ {d : ℕ} (a b : Hypercube.Time.Vertex d) (A : Set (Hypercube.Time.Vertex d)),
+  (⇑(Hypercube.Time.translateCenters a b) ⁻¹' A).ncard = A.ncard
+'Hypercube.Time.translateCenters_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.TraceTime.antipodal_self_response : ∀ {d r : ℕ} {A : Set (Hypercube.RankTime.Vertex d)},
+  OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A →
+    r * A.ncard = Hypercube.RankTime.D d r →
+      ∀ (U : Hypercube.RankTime.Params d r →ₗ[ℚ] Hypercube.RankTime.Params d r),
+        (∀ (c : Hypercube.RankTime.Params d r) (x : Hypercube.RankTime.Vertex d),
+            Hypercube.RankTime.fieldP (U c) (Hypercube.RankTime.support (fun x => false) x) =
+              Hypercube.RankTime.fieldP c (Hypercube.RankTime.support (fun x => false) fun i => !x i)) →
+          (LinearMap.trace ℚ (Hypercube.RankTime.Params d r)) U ≠ 0 →
+            ∃ a c,
+              (∀ y ∈ A, y ≠ ↑a → Hypercube.RankTime.fieldP c (Hypercube.RankTime.support (fun x => false) y) = 0) ∧
+                Hypercube.RankTime.fieldP c (Hypercube.RankTime.support (fun x => false) fun i => !↑a i) ≠ 0
+'Hypercube.TraceTime.antipodal_self_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.TraceTime.antipodal_walk_of_parents : ∀ {d r : ℕ} {A : Set (Hypercube.RankTime.Vertex d)}
+  (hA :
+    OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.Percolates
+      (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A),
+  r * A.ncard = Hypercube.RankTime.D d r →
+    (LinearMap.trace ℚ (Hypercube.RankTime.Params d r)) (Hypercube.RankTime.antipodalOperator d r) ≠ 0 →
+      ∀ (parents : Hypercube.RankTime.Vertex d → Set (Hypercube.RankTime.Vertex d)),
+        (∀ y ∉ A,
+            r ≤ (parents y).ncard ∧
+              ∀ z ∈ parents y,
+                (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d).Adj z y ∧
+                  Hypercube.RankTime.firstRound hA z < Hypercube.RankTime.firstRound hA y) →
+          ∃ a w,
+            List.IsChain
+              (fun u v => u ∈ parents v ∧ Hypercube.RankTime.firstRound hA u < Hypercube.RankTime.firstRound hA v)
+              w.support
+'Hypercube.TraceTime.antipodal_walk_of_parents' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.TraceTime.diameter_le_completion : ∀ {d r n : ℕ} {A : Set (Hypercube.RankTime.Vertex d)},
+  r * A.ncard = Hypercube.RankTime.D d r →
+    (LinearMap.trace ℚ (Hypercube.RankTime.Params d r)) (Hypercube.RankTime.antipodalOperator d r) ≠ 0 →
+      OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+            (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A n =
+          Set.univ →
+        d ≤ n
+'Hypercube.TraceTime.diameter_le_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Hypercube.TraceTime.diameter_le_of_exact_rank : ∀ {d r n : ℕ} {A : Set (Hypercube.RankTime.Vertex d)},
+  1 ≤ r →
+    r < d →
+      r * A.ncard = Hypercube.RankTime.D d r →
+        OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.infectIter
+              (OMA.S_opg_extremal_4_neighbour_bootstrap_percolation_in_the_hypercube.hypercube d) r A n =
+            Set.univ →
+          d ≤ n
+'Hypercube.TraceTime.diameter_le_of_exact_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
